@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#07172D"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#FACC15" stroke-opacity="0.25" stroke-width="1.5"/>
+  <!-- Gold Graduation Cap -->
+  <path d="M32 11L11 20.5L32 30L53 20.5L32 11Z" fill="#FACC15"/>
+  <path d="M20.5 25.5V33.5C20.5 36.6 25.6 39 32 39C38.4 39 43.5 36.6 43.5 33.5V25.5L32 30.8L20.5 25.5Z" fill="#EAB308"/>
+  <path d="M50 22V32.5" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="33.5" r="2.2" fill="#FACC15"/>
+  <!-- Open White Book -->
+  <path d="M14 41.5C19.8 39.8 26.2 40.8 32 44C37.8 40.8 44.2 39.8 50 41.5V52.5C44.2 50.8 37.8 51.8 32 55C26.2 51.8 19.8 50.8 14 52.5V41.5Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 44V54.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

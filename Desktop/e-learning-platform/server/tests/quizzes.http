@@ -1,0 +1,70 @@
+
+### Get published quizzes for an enrolled course
+GET http://localhost:5000/api/quizzes/course/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTY2NTU3NjYsImV4cCI6MTc5Njc0MjE2Nn0.yKsva2qqhHRocMzKCzoykUL989p4T881VU-4OZ4CnNU
+
+### Start a quiz
+POST http://localhost:5000/api/quizzes/1/start
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTY2NTU3NjYsImV4cCI6MTc5Njc0MjE2Nn0.yKsva2qqhHRocMzKCzoykUL989p4T881VU-4OZ4CnNU
+
+### Get quiz questions
+GET http://localhost:5000/api/quizzes/1
+Authorization: Bearer YOUR_STUDENT_TOKEN
+
+### Get quiz history
+GET http://localhost:5000/api/quizzes/history/mine
+Authorization: Bearer YOUR_STUDENT_TOKEN
+
+### Login as student
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "hanamelaku7233@gmail.com",
+    "password": "hahahaha"
+}
+
+### token= eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTY2NTU3NjYsImV4cCI6MTc5Njc0MjE2Nn0.yKsva2qqhHRocMzKCzoykUL989p4T881VU-4OZ4CnNU
+
+### Instructor login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "instructor@test.com",
+    "password": "Instructor123"
+}
+
+###new register
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Instructor",
+    "email": "newinstructor@example.com",
+    "password": "Instructor123"
+}
+
+#####new login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "newinstructor@example.com",
+    "password": "Instructor123"
+}
+
+
+### Create quiz
+POST http://localhost:5000/api/quizzes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6Imluc3RydWN0b3IiLCJpYXQiOjE3OTY2NTY1MjMsImV4cCI6MTc5Njc0MjkyM30.kKm5HA6NW9SoElAch0oq9Cp5Q92ASWzDxnrFCSk2zpA
+Content-Type: application/json
+
+{
+    "courseId": 1,
+    "title": "JavaScript Fundamentals Quiz",
+    "description": "Test your understanding of JavaScript basics.",
+    "timeLimitMinutes": 20,
+    "passingScore": 70
+}
+###token instructor = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6Imluc3RydWN0b3IiLCJpYXQiOjE3OTY2NTY1MjMsImV4cCI6MTc5Njc0MjkyM30.kKm5HA6NW9SoElAch0oq9Cp5Q92ASWzDxnrFCSk2zpA

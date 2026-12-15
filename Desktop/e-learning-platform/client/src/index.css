@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+    --lh-navy-950: #07172d;
+    --lh-navy-900: #0b1f3a;
+    --lh-navy-800: #112a4a;
+    --lh-gold-400: #facc15;
+    --lh-gold-500: #eab308;
+    --lh-canvas: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid #eab308;
+    outline-offset: 2px;
+}
+
+::selection {
+    background-color: #fef08a;
+    color: #07172d;
+}
+
+.lh-hero-surface {
+    background-color: #07172d;
+    background-image:
+        radial-gradient(circle at 75% 32%, rgba(25, 65, 118, 0.45) 0%, rgba(7, 23, 45, 0) 55%),
+        radial-gradient(circle at 15% 75%, rgba(250, 204, 21, 0.08) 0%, rgba(7, 23, 45, 0) 42%),
+        linear-gradient(135deg, #061428 0%, #091d38 55%, #07172d 100%);
+}
+
+.lh-glass-card {
+    background: rgba(11, 31, 58, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}

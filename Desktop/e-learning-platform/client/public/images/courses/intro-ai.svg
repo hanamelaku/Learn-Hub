@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07172D"/>
+      <stop offset="100%" stop-color="#0E294D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 72H640M0 144H640M0 216H640M0 288H640"/>
+    <path d="M128 0V360M256 0V360M384 0V360M512 0V360"/>
+  </g>
+  <rect x="36" y="34" width="160" height="28" rx="6" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-opacity="0.6"/>
+  <text x="48" y="53" fill="#A855F7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">BEGINNER · AI</text>
+  <text x="36" y="108" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800">Intro to AI</text>
+  <text x="36" y="138" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="500">Search, Reasoning &amp; Intelligent Agents</text>
+  <rect x="36" y="168" width="320" height="148" rx="12" fill="#061224" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="56" cy="188" r="5" fill="#F87171"/>
+  <circle cx="74" cy="188" r="5" fill="#FACC15"/>
+  <circle cx="92" cy="188" r="5" fill="#34D399"/>
+  <text x="52" y="220" fill="#A855F7" font-family="Consolas, monospace" font-size="14">state = initial_state()</text>
+  <text x="52" y="244" fill="#E2E8F0" font-family="Consolas, monospace" font-size="14">path = a_star_search(</text>
+  <text x="52" y="268" fill="#E2E8F0" font-family="Consolas, monospace" font-size="14">  state, goal_heuristic</text>
+  <text x="52" y="292" fill="#E2E8F0" font-family="Consolas, monospace" font-size="14">);</text>
+  <g transform="translate(410, 120)">
+    <rect width="192" height="192" rx="22" fill="#38BDF8" fill-opacity="0.14" stroke="#A855F7" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="96" cy="96" r="42" stroke="#A855F7" stroke-width="6"/><circle cx="96" cy="96" r="18" fill="#FACC15"/><path d="M96 36V54M96 138V156M36 96H54M138 96H156" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

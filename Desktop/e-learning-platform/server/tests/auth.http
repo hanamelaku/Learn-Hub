@@ -1,0 +1,196 @@
+
+### =================================
+### 1. REGISTER STUDENT
+### =================================
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Student",
+    "email": "student@test.com",
+    "password": "Student123"
+}
+
+### =================================
+### 2. REGISTER INSTRUCTOR
+### =================================
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Instructor",
+    "email": "instructor@test.com",
+    "password": "Instructor123"
+}
+
+### =================================
+### 3. REGISTER ADMIN
+### =================================
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Admin",
+    "email": "admin@test.com",
+    "password": "Admin12345"
+}
+
+### =================================
+### 4. LOGIN STUDENT
+### =================================
+### token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTYxODU4NTQsImV4cCI6MTc5NjI3MjI1NH0.KDyNuOr3VgRU5uvWIH7ah0f-um9eHMF1EUDN0L-zEao
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "student@test.com",
+    "password": "Student123"
+}
+
+### =================================
+### 5. LOGIN INSTRUCTOR
+### =================================
+### token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6Imluc3RydWN0b3IiLCJpYXQiOjE3OTYxODU4MzksImV4cCI6MTc5NjI3MjIzOX0.4MYGL9RD6GV2TqNnjD8MwPjX_zmV2LvYZfSBBSfEYMw
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "instructor@test.com",
+    "password": "Instructor123"
+}
+
+### =================================
+### 6. LOGIN ADMIN
+### =================================
+### token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTYxODU2NzYsImV4cCI6MTc5NjI3MjA3Nn0.PCuDECIamyrBk8Ee8UPNYEoa0GiOa5-sp6UDaAt7Ivc
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@test.com",
+    "password": "Admin12345"
+}
+
+
+
+### Replace these three values with your actual login tokens
+
+@studentToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTYxODU4NTQsImV4cCI6MTc5NjI3MjI1NH0.KDyNuOr3VgRU5uvWIH7ah0f-um9eHMF1EUDN0L-zEao
+@instructorToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6Imluc3RydWN0b3IiLCJpYXQiOjE3OTYxODU4MzksImV4cCI6MTc5NjI3MjIzOX0.4MYGL9RD6GV2TqNnjD8MwPjX_zmV2LvYZfSBBSfEYMw
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3OTYxODU2NzYsImV4cCI6MTc5NjI3MjA3Nn0.PCuDECIamyrBk8Ee8UPNYEoa0GiOa5-sp6UDaAt7Ivc
+
+### =================================
+### TEST 1: STUDENT CREATES COURSE
+### Expected: 403 Forbidden
+### =================================
+
+POST http://localhost:5000/api/courses
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{
+    "title": "Student Test Course"
+}
+
+### =================================
+### TEST 2: INSTRUCTOR CREATES COURSE
+### Expected: Should pass role authorization
+### =================================
+
+POST http://localhost:5000/api/courses
+Authorization: Bearer {{instructorToken}}
+Content-Type: application/json
+
+{
+    "title": "HTML for Beginners",
+    "description": "Learn HTML from the beginning",
+    "difficulty": "beginner",
+    "category_id": 1
+}
+
+### =================================
+### TEST 3: ADMIN CREATES COURSE
+### Expected: Should pass role authorization
+### =================================
+
+POST http://localhost:5000/api/courses
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "title": "JavaScript for Beginners",
+    "description": "Learn JavaScript fundamentals",
+    "difficulty": "beginner",
+    "category_id": 1
+}
+
+### =================================
+### TEST 4: STUDENT ACCESS WITHOUT TOKEN
+### Expected: 401 Unauthorized
+### =================================
+
+GET http://localhost:5000/api/profile/me
+
+### =================================
+### TEST 5: STUDENT GETS OWN PROFILE
+### Expected: 200 OK
+### =================================
+
+GET http://localhost:5000/api/profile/me
+Authorization: Bearer {{studentToken}}
+
+### =================================
+### TEST 6: INSTRUCTOR GETS OWN COURSES
+### Expected: 200 OK
+### =================================
+
+GET http://localhost:5000/api/courses/instructor/my-courses
+Authorization: Bearer {{instructorToken}}
+
+### =================================
+### TEST 7: ADMIN GETS OWN COURSES
+### Expected: 200 OK
+### =================================
+
+GET http://localhost:5000/api/courses/instructor/my-courses
+Authorization: Bearer {{adminToken}}
+
+
+### 1. Get all categories
+GET http://localhost:5000/api/categories
+
+### 2. Create a category as admin
+POST http://localhost:5000/api/categories
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MTg2ODQ2LCJleHAiOjE3OTYyNzMyNDZ9.BIBk4u5bLKObfJ7FYkD0GKsEDF7IioF7LcLNwm3Ij54
+Content-Type: application/json
+
+{
+    "name": "Web Development",
+    "description": "Learn frontend and backend web development"
+}
+
+
+
+### 3. Try creating a category as student
+POST http://localhost:5000/api/categories
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{
+    "name": "Student Unauthorized Category",
+    "description": "This should not be created"
+}
+
+
+### Register second instructor test account
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Second Instructor",
+    "email": "instructor2@test.com",
+    "password": "instructor123"
+}

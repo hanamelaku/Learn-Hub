@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Clock, BookOpen, Star, Code2, ArrowRight } from "lucide-react";
+import { resolveCourseThumbnail } from "../../utils/courseThumbnail";
 
 const levelStyle = {
     beginner: "bg-[#FACC15] text-[#07172D]",
@@ -20,7 +21,8 @@ const CourseCard = ({ course }) => {
         course.description ||
         "Structured lessons, interactive coding exercises, and quizzes.";
 
-    const showImage = Boolean(course.thumbnail_url) && !imgFailed;
+    const thumbnailSrc = resolveCourseThumbnail(course.thumbnail_url);
+    const showImage = Boolean(thumbnailSrc) && !imgFailed;
 
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
@@ -31,7 +33,7 @@ const CourseCard = ({ course }) => {
             >
                 {showImage ? (
                     <img
-                        src={course.thumbnail_url}
+                        src={thumbnailSrc}
                         alt={course.title}
                         onError={() => setImgFailed(true)}
                         loading="lazy"

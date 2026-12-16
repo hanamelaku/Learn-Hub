@@ -23,6 +23,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import CourseReviews from "../../components/courses/CourseReviews";
 import { Badge, Button, ErrorBanner } from "../../components/ui";
+import { resolveCourseThumbnail } from "../../utils/courseThumbnail";
 
 const CourseDetails = () => {
     const { id } = useParams();
@@ -355,12 +356,12 @@ const CourseDetails = () => {
                 {/* Right Enrollment Sidebar */}
                 <aside className="lg:col-span-4">
                     <div className="sticky top-22 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                        <div className="h-48 bg-slate-100">
-                            {course.thumbnail_url ? (
+                        <div className="aspect-video bg-slate-100">
+                            {resolveCourseThumbnail(course.thumbnail_url) ? (
                                 <img
-                                    src={course.thumbnail_url}
+                                    src={resolveCourseThumbnail(course.thumbnail_url)}
                                     alt={course.title}
-                                    className="h-full w-full object-cover"
+                                    className="h-full w-full object-cover object-center"
                                 />
                             ) : (
                                 <div className="lh-hero-surface flex h-full flex-col items-center justify-center text-white">

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { BookOpen, Calendar, ArrowRight, Clock } from "lucide-react";
 
 import enrollmentService from "../../services/enrollmentService";
+import { resolveCourseThumbnail } from "../../utils/courseThumbnail";
 import {
     PageHeader,
     SearchInput,
@@ -129,12 +130,13 @@ const MyCourses = () => {
                                     key={enrollment.enrollment_id}
                                     className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-md"
                                 >
-                                    <div className="relative h-40 bg-slate-100">
-                                        {enrollment.thumbnail_url ? (
+                                    <div className="relative aspect-video bg-slate-100">
+                                        {resolveCourseThumbnail(enrollment.thumbnail_url) ? (
                                             <img
-                                                src={enrollment.thumbnail_url}
+                                                src={resolveCourseThumbnail(enrollment.thumbnail_url)}
                                                 alt={enrollment.title}
-                                                className="h-full w-full object-cover"
+                                                loading="lazy"
+                                                className="h-full w-full object-cover object-center"
                                             />
                                         ) : (
                                             <div className="lh-hero-surface flex h-full items-center justify-center">

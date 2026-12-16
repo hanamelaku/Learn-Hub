@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import instructorService from "../../services/instructorService";
 import { useToast } from "../../context/ToastContext";
+import { resolveCourseThumbnail } from "../../utils/courseThumbnail";
 import {
     PageHeader,
     SearchInput,
@@ -147,9 +148,9 @@ const InstructorCourses = () => {
                                         <tr key={course.id} className="border-b border-slate-100 last:border-0">
                                             <td className="px-5 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-11 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0B1F3A] text-[#FACC15]">
-                                                        {course.thumbnail_url ? (
-                                                            <img src={course.thumbnail_url} alt="" className="h-full w-full object-cover" />
+                                                    <div className="flex h-10 w-18 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0B1F3A] text-[#FACC15]">
+                                                        {resolveCourseThumbnail(course.thumbnail_url) ? (
+                                                            <img src={resolveCourseThumbnail(course.thumbnail_url)} alt="" className="h-full w-full object-cover object-center" />
                                                         ) : (
                                                             <BookOpen size={20} />
                                                         )}

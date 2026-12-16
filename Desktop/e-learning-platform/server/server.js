@@ -39,10 +39,16 @@ const normalizeOrigin = (value) => {
         .replace(/^['"]|['"]$/g, "")
         .replace(/\/+$/, "");
     if (!cleaned) return "";
+    const withScheme =
+        /^https?:\/\//i.test(cleaned)
+            ? cleaned
+            : /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned)
+              ? `http://${cleaned}`
+              : `https://${cleaned}`;
     try {
-        return new URL(cleaned).origin;
+        return new URL(withScheme).origin;
     } catch {
-        return cleaned;
+        return withScheme;
     }
 };
 
@@ -92,6 +98,7 @@ const corsOptions = {
         if (isOriginAllowed(origin)) {
             return callback(null, true);
         }
+        console.warn("CORS denied request from origin:", normalizeOrigin(origin));
         return callback(null, false);
     },
     credentials: true,
@@ -149,6 +156,17 @@ app.get("/api/health", async (req, res) => {
     }
 });
 
+// Ensure unhandled route/JSON errors still return structured JSON with CORS headers intact
+app.use((err, req, res, next) => {
+    console.error("Unhandled Express error:", err.message);
+    if (res.headersSent) {
+        return next(err);
+    }
+    return res.status(err.status || 500).json({
+        message: err.message || "Internal server error."
+    });
+});
+
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || "0.0.0.0";
 
@@ -167,6 +185,7 @@ const server = app.listen(PORT, HOST, (err) => {
     }
 
     console.log(`Server running on http://${HOST}:${PORT}`);
+    console.log("CORS allowed origins:", allowedOrigins.join(", "));
     db.query("SELECT 1")
         .then(() => {
             console.log("MySQL database pool ready.");

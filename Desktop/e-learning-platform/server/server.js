@@ -27,39 +27,83 @@ const app = express();
 // Trust the first proxy hop (e.g., Render load balancer) so req.ip & rate limiters work accurately
 app.set("trust proxy", 1);
 
-const normalizeOrigin = (value) => String(value || "").trim().replace(/\/+$/, "");
+const DEV_LOCAL_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173"
+];
+
+const normalizeOrigin = (value) => {
+    const cleaned = String(value || "")
+        .trim()
+        .replace(/^['"]|['"]$/g, "")
+        .replace(/\/+$/, "");
+    if (!cleaned) return "";
+    try {
+        return new URL(cleaned).origin;
+    } catch {
+        return cleaned;
+    }
+};
 
 const parseAllowedOrigins = () => {
-    const rawList = [process.env.CLIENT_URL, process.env.CORS_ORIGINS]
+    const envOrigins = [
+        process.env.CLIENT_URL,
+        process.env.FRONTEND_URL,
+        process.env.CORS_ORIGINS
+    ]
         .filter(Boolean)
         .join(",")
-        .split(",")
+        .split(/[\s,;]+/)
         .map(normalizeOrigin)
         .filter(Boolean);
 
-    if (rawList.length === 0) {
-        return ["http://localhost:5173"];
-    }
-    return Array.from(new Set(rawList));
+    return Array.from(new Set([...DEV_LOCAL_ORIGINS, ...envOrigins]));
 };
 
 const allowedOrigins = parseAllowedOrigins();
+const vercelProjectSlug = String(process.env.CORS_VERCEL_PROJECT || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "");
 
-app.use(cors({
+const isOriginAllowed = (origin) => {
+    const cleanOrigin = normalizeOrigin(origin);
+    if (!cleanOrigin) return false;
+    if (allowedOrigins.includes(cleanOrigin)) return true;
+
+    if (vercelProjectSlug) {
+        const escapedSlug = vercelProjectSlug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const vercelPreviewPattern = new RegExp(`^https://${escapedSlug}(?:-[a-z0-9-]+)?\\.vercel\\.app$`, "i");
+        if (vercelPreviewPattern.test(cleanOrigin)) {
+            return true;
+        }
+    }
+
+    return false;
+};
+
+const corsOptions = {
     origin: (origin, callback) => {
         // Allow server-to-server / health-check requests that do not carry an Origin header
         if (!origin) {
             return callback(null, true);
         }
-        const cleanOrigin = normalizeOrigin(origin);
-        if (allowedOrigins.includes(cleanOrigin)) {
+        if (isOriginAllowed(origin)) {
             return callback(null, true);
         }
         return callback(null, false);
     },
     credentials: true,
-    exposedHeaders: ["Content-Disposition", "Content-Type", "Content-Length"]
-}));
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+    exposedHeaders: ["Content-Disposition", "Content-Type", "Content-Length"],
+    optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+// Handle OPTIONS preflight requests cleanly across all routes in Express 5
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 

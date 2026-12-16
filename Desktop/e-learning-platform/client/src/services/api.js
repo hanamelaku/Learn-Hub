@@ -1,7 +1,10 @@
 import axios from "axios";
 
 const resolveApiBaseUrl = () => {
-    const raw = String(import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+    const raw = String(import.meta.env.VITE_API_URL || "")
+        .trim()
+        .replace(/^['"]|['"]$/g, "")
+        .replace(/\/+$/, "");
     if (!raw) {
         return import.meta.env.DEV ? "http://localhost:5000/api" : "/api";
     }

@@ -369,14 +369,18 @@ const ensureCourseCertificate = async (studentId, courseId, executor = db) => {
         if (cert.status === "valid") {
             const existingPath = resolveStoredCertificatePath(cert.certificate_file_url);
             if (!existingPath || !fs.existsSync(existingPath)) {
-                const fullCert = await fetchJoinedCertificateById(cert.id, executor);
-                if (fullCert) {
-                    const { relPath } = await writeCertificatePdfToDisk(fullCert);
-                    await executor.query(
-                        "UPDATE certificates SET certificate_file_url = ? WHERE id = ?",
-                        [relPath, cert.id]
-                    );
-                    cert.certificate_file_url = relPath;
+                try {
+                    const fullCert = await fetchJoinedCertificateById(cert.id, executor);
+                    if (fullCert) {
+                        const { relPath } = await writeCertificatePdfToDisk(fullCert);
+                        await executor.query(
+                            "UPDATE certificates SET certificate_file_url = ? WHERE id = ?",
+                            [relPath, cert.id]
+                        );
+                        cert.certificate_file_url = relPath;
+                    }
+                } catch (pdfErr) {
+                    console.error("Certificate PDF pre-generation warning:", pdfErr);
                 }
             }
         }
@@ -404,7 +408,10 @@ const ensureCourseCertificate = async (studentId, courseId, executor = db) => {
              VALUES (?, ?, ?, ?, 'valid')`,
             [studentId, courseId, certificateCode, relPath]
         );
-        certId = result.insertId;
+        certId = Number(result.insertId);
+        if (!Number.isInteger(certId) || certId <= 0) {
+            throw new Error("Failed to generate certificate ID.");
+        }
     } catch (err) {
         if (err.code === "ER_DUP_ENTRY") {
             const [raceRows] = await executor.query(
@@ -429,9 +436,14 @@ const ensureCourseCertificate = async (studentId, courseId, executor = db) => {
         throw err;
     }
 
-    const fullCert = await fetchJoinedCertificateById(certId, executor);
-    if (fullCert) {
-        await writeCertificatePdfToDisk(fullCert);
+    let fullCert = null;
+    try {
+        fullCert = await fetchJoinedCertificateById(certId, executor);
+        if (fullCert) {
+            await writeCertificatePdfToDisk(fullCert);
+        }
+    } catch (pdfErr) {
+        console.error("Certificate PDF disk write warning:", pdfErr);
     }
 
     return {

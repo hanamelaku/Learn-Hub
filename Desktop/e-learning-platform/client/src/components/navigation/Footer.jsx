@@ -54,11 +54,6 @@ const Footer = () => {
                                 About LearnHub
                             </Link>
                         </li>
-                        <li>
-                            <a href="/#process" className="transition hover:text-[#FACC15]">
-                                How It Works
-                            </a>
-                        </li>
                     </ul>
                 </div>
 
@@ -75,11 +70,6 @@ const Footer = () => {
                         <li>
                             <Link to="/register" className="transition hover:text-[#FACC15]">
                                 Sign Up
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to="/forgot-password" className="transition hover:text-[#FACC15]">
-                                Forgot Password
                             </Link>
                         </li>
                     </ul>

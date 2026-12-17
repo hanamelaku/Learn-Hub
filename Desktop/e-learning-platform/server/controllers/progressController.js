@@ -1,4 +1,3 @@
-
 const db = require("../config/db");
 const { evaluateCourseCompletion } = require("../utils/courseCompletion");
 const { ensureCourseCertificate } = require("../utils/certificateGenerator");
@@ -100,16 +99,21 @@ const completeLesson = async (req, res) => {
             [enrollmentId, lessonId]
         );
 
-        const completion = await evaluateCourseCompletion(studentId, courseId);
+        let completion = { allRequirementsMet: false };
         let issuedCert = null;
-        if (completion.allRequirementsMet) {
-            const certResult = await ensureCourseCertificate(studentId, courseId);
-            issuedCert = certResult.certificate;
+        try {
+            completion = await evaluateCourseCompletion(studentId, courseId);
+            if (completion.allRequirementsMet) {
+                const certResult = await ensureCourseCertificate(studentId, courseId);
+                issuedCert = certResult.certificate;
+            }
+        } catch (certErr) {
+            console.error("Post-lesson certificate issuance warning:", certErr);
         }
 
         return res.status(200).json({
             message: "Lesson marked as completed.",
-            courseCompleted: completion.allRequirementsMet,
+            courseCompleted: Boolean(completion.allRequirementsMet),
             completion,
             certificate: issuedCert
         });
@@ -195,7 +199,11 @@ const getCourseProgress = async (req, res) => {
 
         const completion = await evaluateCourseCompletion(studentId, courseId);
         if (completion.allRequirementsMet) {
-            await ensureCourseCertificate(studentId, courseId);
+            try {
+                await ensureCourseCertificate(studentId, courseId);
+            } catch (certErr) {
+                console.error("Course progress certificate issuance warning:", certErr);
+            }
         }
 
         const [certs] = await db.execute(

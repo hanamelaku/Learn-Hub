@@ -69,7 +69,11 @@ const getMyCertificates = async (req, res) => {
         );
 
         for (const row of unissuedEnrollments) {
-            await ensureCourseCertificate(studentId, row.course_id);
+            try {
+                await ensureCourseCertificate(studentId, row.course_id);
+            } catch (certErr) {
+                console.error(`Auto-issue certificate warning (course ${row.course_id}):`, certErr);
+            }
         }
 
         const [certificates] = await db.query(

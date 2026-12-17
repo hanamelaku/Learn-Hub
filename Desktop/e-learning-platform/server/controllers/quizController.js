@@ -72,6 +72,7 @@ const createQuiz = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Start quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -186,6 +187,7 @@ const addQuestion = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Start quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -255,6 +257,7 @@ const updateQuizPublication = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Start quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -327,8 +330,14 @@ const getQuizzesByCourse = async (req, res) => {
 // 4. Start a quiz
 const startQuiz = async (req, res) => {
     try {
-        const { quizId } = req.params;
+        const quizId = Number(req.params.quizId);
         const studentId = req.user.id;
+
+        if (!Number.isInteger(quizId) || quizId <= 0) {
+            return res.status(400).json({
+                message: "Invalid quiz ID."
+            });
+        }
 
         const [quizzes] = await db.query(
             `SELECT id, time_limit_minutes
@@ -417,19 +426,25 @@ const startQuiz = async (req, res) => {
             [quizId, studentId]
         );
 
+        const attemptId = Number(result.insertId);
+        if (!Number.isInteger(attemptId) || attemptId <= 0) {
+            throw new Error("Failed to generate quiz attempt ID.");
+        }
+
         const [createdAttempt] = await db.query(
             `SELECT started_at FROM quiz_attempts WHERE id = ?`,
-            [result.insertId]
+            [attemptId]
         );
 
         res.status(201).json({
             message: "Quiz started successfully.",
-            attemptId: result.insertId,
+            attemptId,
             startedAt: createdAttempt[0]?.started_at || new Date().toISOString(),
             timeLimitMinutes: quizzes[0].time_limit_minutes
         });
 
     } catch (error) {
+        console.error("Start quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -487,6 +502,7 @@ const getQuiz = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Get quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -500,11 +516,18 @@ const submitQuiz = async (req, res) => {
     let connection;
 
     try {
-        const { quizId } = req.params;
-        const { attemptId, answers } = req.body;
+        const quizId = Number(req.params.quizId);
+        const attemptId = Number(req.body?.attemptId);
+        const answers = req.body?.answers;
         const studentId = req.user.id;
 
-        if (!attemptId || !Array.isArray(answers)) {
+        if (!Number.isInteger(quizId) || quizId <= 0) {
+            return res.status(400).json({
+                message: "Invalid quiz ID."
+            });
+        }
+
+        if (!Number.isInteger(attemptId) || attemptId <= 0 || !Array.isArray(answers)) {
             return res.status(400).json({
                 message: "Attempt ID and answers are required."
             });
@@ -539,6 +562,19 @@ const submitQuiz = async (req, res) => {
 
             return res.status(400).json({
                 message: "This quiz attempt has already been submitted."
+            });
+        }
+
+        const [existingAttemptAnswers] = await connection.query(
+            `SELECT id FROM quiz_answers WHERE attempt_id = ? LIMIT 1`,
+            [attemptId]
+        );
+
+        if (existingAttemptAnswers.length > 0) {
+            await connection.rollback();
+
+            return res.status(400).json({
+                message: "Answers have already been recorded for this quiz attempt."
             });
         }
 
@@ -656,7 +692,7 @@ const submitQuiz = async (req, res) => {
                 attemptId,
                 question.id,
                 answerText,
-                isCorrect,
+                isCorrect ? 1 : 0,
                 pointsAwarded
             ]);
 
@@ -698,7 +734,7 @@ const submitQuiz = async (req, res) => {
                  passed = ?,
                  submitted_at = NOW()
              WHERE id = ?`,
-            [score, totalPoints, passed, attemptId]
+            [score, totalPoints, passed ? 1 : 0, attemptId]
         );
 
         await connection.commit();
@@ -706,17 +742,21 @@ const submitQuiz = async (req, res) => {
         let courseCompleted = false;
         let issuedCert = null;
         if (passed && quizzes[0].course_id) {
-            const completion = await evaluateCourseCompletion(studentId, quizzes[0].course_id);
-            courseCompleted = completion.allRequirementsMet;
-            if (courseCompleted) {
-                const certResult = await ensureCourseCertificate(studentId, quizzes[0].course_id);
-                issuedCert = certResult.certificate;
+            try {
+                const completion = await evaluateCourseCompletion(studentId, quizzes[0].course_id);
+                courseCompleted = completion.allRequirementsMet;
+                if (courseCompleted) {
+                    const certResult = await ensureCourseCertificate(studentId, quizzes[0].course_id);
+                    issuedCert = certResult.certificate;
+                }
+            } catch (certErr) {
+                console.error("Post-quiz certificate issuance warning:", certErr);
             }
         }
 
         res.status(200).json({
             message: "Quiz submitted successfully.",
-            attemptId: Number(attemptId),
+            attemptId,
             score,
             totalPoints,
             percentage: Number(percentage.toFixed(2)),
@@ -728,9 +768,14 @@ const submitQuiz = async (req, res) => {
 
     } catch (error) {
         if (connection) {
-            await connection.rollback();
+            try {
+                await connection.rollback();
+            } catch (rollbackErr) {
+                console.error("Submit quiz rollback error:", rollbackErr);
+            }
         }
 
+        console.error("Submit quiz error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message
@@ -776,6 +821,7 @@ const getQuizHistory = async (req, res) => {
         });
 
     } catch (error) {
+        console.error("Get quiz history error:", error);
         res.status(500).json({
             message: "Server error.",
             error: error.message

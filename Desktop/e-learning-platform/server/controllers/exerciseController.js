@@ -404,15 +404,20 @@ const submitExercise = async (req, res) => {
             [id, studentId, submittedCode, evaluation.isCorrect, feedback]
         );
 
-        const completion = await evaluateCourseCompletion(
-            studentId,
-            exercises[0].course_id
-        );
-
+        let completion = { allRequirementsMet: false };
         let issuedCert = null;
-        if (completion.allRequirementsMet) {
-            const certResult = await ensureCourseCertificate(studentId, exercises[0].course_id);
-            issuedCert = certResult.certificate;
+        try {
+            completion = await evaluateCourseCompletion(
+                studentId,
+                exercises[0].course_id
+            );
+
+            if (completion.allRequirementsMet) {
+                const certResult = await ensureCourseCertificate(studentId, exercises[0].course_id);
+                issuedCert = certResult.certificate;
+            }
+        } catch (certErr) {
+            console.error("Post-exercise certificate issuance warning:", certErr);
         }
 
         res.status(201).json({

@@ -35,6 +35,8 @@ const CourseDetails = () => {
     const [modules, setModules] = useState([]);
     const [lessonsByModule, setLessonsByModule] = useState({});
     const [expandedModules, setExpandedModules] = useState({});
+    const [showObjectives, setShowObjectives] = useState(false);
+    const [showOverview, setShowOverview] = useState(false);
     const [reviewSummary, setReviewSummary] = useState({ average_rating: 0, total_reviews: 0 });
     const [isEnrolled, setIsEnrolled] = useState(false);
 
@@ -160,57 +162,61 @@ const CourseDetails = () => {
         ? course.objectives.split("\n").map((item) => item.trim()).filter(Boolean)
         : [];
     const totalLessons = Object.values(lessonsByModule).reduce((sum, arr) => sum + arr.length, 0);
+    const shortIntro =
+        course.short_summary ||
+        course.description ||
+        "Structured programming lessons with hands-on exercises and quizzes.";
 
     return (
         <div className="min-h-screen bg-slate-50">
-            {/* Course Banner */}
-            <section className="lh-hero-surface border-b border-white/10 px-4 py-7 text-white sm:px-6 sm:py-8 lg:px-8">
+            {/* Compact Course Banner */}
+            <section className="lh-hero-surface border-b border-white/10 px-3.5 py-5 text-white sm:px-6 sm:py-8 lg:px-8">
                 <div className="mx-auto max-w-7xl">
-                    <nav aria-label="Breadcrumb" className="mb-3.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
+                    <nav aria-label="Breadcrumb" className="mb-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 sm:mb-3.5 sm:text-xs">
                         <Link to="/" className="hover:text-[#FACC15]">Home</Link>
-                        <ChevronRight size={13} />
+                        <ChevronRight size={12} />
                         <Link to="/courses" className="hover:text-[#FACC15]">Courses</Link>
-                        <ChevronRight size={13} />
-                        <span className="text-slate-200">{course.category_name || "General"}</span>
+                        <ChevronRight size={12} />
+                        <span className="truncate text-slate-200">{course.category_name || "General"}</span>
                     </nav>
 
-                    <div className="grid gap-8 lg:grid-cols-12">
+                    <div className="grid gap-6 lg:grid-cols-12">
                         <div className="lg:col-span-8">
-                            <div className="mb-3 flex flex-wrap items-center gap-2">
-                                <span className="rounded-md bg-[#FACC15] px-2.5 py-0.5 text-xs font-bold text-[#07172D]">
+                            <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                                <span className="rounded-md bg-[#FACC15] px-2.5 py-0.5 text-[11px] font-bold text-[#07172D] sm:text-xs">
                                     {course.category_name || "General"}
                                 </span>
-                                <span className="rounded-md border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-semibold capitalize text-white">
+                                <span className="rounded-md border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-white sm:text-xs">
                                     {course.difficulty || "Beginner"}
                                 </span>
                             </div>
 
-                            <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                            <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
                                 {course.title}
                             </h1>
 
-                            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
-                                {course.description || "Structured programming lessons with hands-on exercises and quizzes."}
+                            <p className="mt-2.5 line-clamp-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-3.5 sm:text-base sm:leading-7">
+                                {shortIntro}
                             </p>
 
-                            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-300">
-                                <span className="inline-flex items-center gap-2">
-                                    <User size={16} className="text-[#FACC15]" />
-                                    Instructor: <strong className="text-white">{course.instructor_name || "Faculty"}</strong>
+                            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-300 sm:mt-6 sm:gap-x-6 sm:text-sm">
+                                <span className="inline-flex items-center gap-1.5">
+                                    <User size={15} className="text-[#FACC15]" />
+                                    <strong className="text-white">{course.instructor_name || "Faculty"}</strong>
                                 </span>
-                                <span className="inline-flex items-center gap-2">
-                                    <Clock size={16} className="text-[#FACC15]" />
-                                    {course.duration_minutes || 0} minutes
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Clock size={15} className="text-[#FACC15]" />
+                                    {course.duration_minutes || 0} min
                                 </span>
-                                <span className="inline-flex items-center gap-2">
-                                    <Layers3 size={16} className="text-[#FACC15]" />
+                                <span className="inline-flex items-center gap-1.5">
+                                    <Layers3 size={15} className="text-[#FACC15]" />
                                     {modules.length} modules · {totalLessons} lessons
                                 </span>
                                 {Number(reviewSummary.total_reviews) > 0 && (
-                                    <span className="inline-flex items-center gap-1.5 text-[#FACC15]">
-                                        <Star size={15} fill="currentColor" />
+                                    <span className="inline-flex items-center gap-1 text-[#FACC15]">
+                                        <Star size={14} fill="currentColor" />
                                         <strong>{Number(reviewSummary.average_rating).toFixed(1)}</strong>
-                                        <span className="text-slate-300">({reviewSummary.total_reviews} reviews)</span>
+                                        <span className="text-slate-300">({reviewSummary.total_reviews})</span>
                                     </span>
                                 )}
                             </div>
@@ -219,59 +225,103 @@ const CourseDetails = () => {
                 </div>
             </section>
 
-            {/* Main Content + Enrollment Card */}
-            <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+            {/* Main Content + Enrollment Card (Enrollment card prioritized first on mobile) */}
+            <div className="mx-auto grid max-w-7xl gap-5 px-3.5 py-5 sm:gap-8 sm:px-6 sm:py-10 lg:grid-cols-12 lg:px-8">
                 {/* Left Column */}
-                <div className="space-y-8 lg:col-span-8">
-                    {/* What You'll Learn */}
+                <div className="order-last space-y-4 sm:space-y-6 lg:order-first lg:col-span-8">
+                    {/* Expandable: What You'll Learn */}
                     {objectives.length > 0 && (
-                        <section className="rounded-xl border border-slate-200 bg-white p-6">
-                            <h2 className="text-xl font-bold text-slate-900">
-                                What You&apos;ll Learn
-                            </h2>
-                            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                                {objectives.map((objective, idx) => (
-                                    <div key={idx} className="flex items-start gap-2.5">
-                                        <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
-                                        <p className="text-sm leading-6 text-slate-700">
-                                            {objective.replace(/^[-•]\s*/, "")}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
+                        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                            <button
+                                type="button"
+                                onClick={() => setShowObjectives((prev) => !prev)}
+                                aria-expanded={showObjectives}
+                                className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-slate-50 sm:px-6 sm:py-4"
+                            >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+                                        What You&apos;ll Learn
+                                    </h2>
+                                    <Badge variant="blue">{objectives.length} goals</Badge>
+                                </div>
+                                <ChevronDown
+                                    size={18}
+                                    className={`shrink-0 text-slate-500 transition-transform duration-200 ${
+                                        showObjectives ? "rotate-180" : ""
+                                    }`}
+                                />
+                            </button>
+
+                            {showObjectives && (
+                                <div className="grid gap-2.5 border-t border-slate-100 px-4 py-4 sm:grid-cols-2 sm:gap-3 sm:px-6">
+                                    {objectives.map((objective, idx) => (
+                                        <div key={idx} className="flex items-start gap-2.5">
+                                            <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                                            <p className="text-xs leading-5 text-slate-700 sm:text-sm sm:leading-6">
+                                                {objective.replace(/^[-•]\s*/, "")}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </section>
                     )}
 
-                    {/* About & Prerequisites */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-6">
-                        <h2 className="text-xl font-bold text-slate-900">Course Overview</h2>
-                        {course.short_summary && (
-                            <p className="mt-2 text-sm font-medium text-slate-700">
-                                {course.short_summary}
-                            </p>
+                    {/* Expandable: Detailed Description & Prerequisites */}
+                    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                        <button
+                            type="button"
+                            onClick={() => setShowOverview((prev) => !prev)}
+                            aria-expanded={showOverview}
+                            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-slate-50 sm:px-6 sm:py-4"
+                        >
+                            <div className="min-w-0">
+                                <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+                                    Course Overview &amp; Prerequisites
+                                </h2>
+                                <p className="mt-0.5 text-xs text-slate-500">
+                                    {showOverview ? "Tap to collapse details" : "Tap to read full description and requirements"}
+                                </p>
+                            </div>
+                            <ChevronDown
+                                size={18}
+                                className={`shrink-0 text-slate-500 transition-transform duration-200 ${
+                                    showOverview ? "rotate-180" : ""
+                                }`}
+                            />
+                        </button>
+
+                        {showOverview && (
+                            <div className="border-t border-slate-100 px-4 py-4 sm:px-6">
+                                {course.short_summary && (
+                                    <p className="text-xs font-medium text-slate-700 sm:text-sm">
+                                        {course.short_summary}
+                                    </p>
+                                )}
+                                <p className="mt-2.5 whitespace-pre-line text-xs leading-6 text-slate-600 sm:text-sm sm:leading-7">
+                                    {course.description || "Detailed course information is provided across the modules below."}
+                                </p>
+                                <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
+                                    <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-700 sm:text-xs">
+                                        Prerequisites &amp; Format
+                                    </h3>
+                                    <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+                                        {course.prerequisites ||
+                                            ((course.difficulty || "beginner") === "beginner"
+                                                ? "No prior programming experience required. Practice directly inside the browser."
+                                                : `Recommended for learners at the ${course.difficulty} level with basic familiarity in programming concepts.`)}
+                                    </p>
+                                </div>
+                            </div>
                         )}
-                        <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">
-                            {course.description || "Detailed course information is provided across the modules below."}
-                        </p>
-                        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                                Prerequisites &amp; Format
-                            </h3>
-                            <p className="mt-1 text-sm text-slate-600">
-                                {course.prerequisites ||
-                                    ((course.difficulty || "beginner") === "beginner"
-                                        ? "No prior programming experience required. Practice directly inside the browser."
-                                        : `Recommended for learners at the ${course.difficulty} level with basic familiarity in programming concepts.`)}
-                            </p>
-                        </div>
                     </section>
 
                     {/* Curriculum Accordion */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-6">
-                        <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5">
                             <div>
-                                <h2 className="text-xl font-bold text-slate-900">Course Curriculum</h2>
-                                <p className="mt-1 text-xs text-slate-500">
+                                <h2 className="text-base font-bold text-slate-900 sm:text-xl">Course Curriculum</h2>
+                                <p className="mt-0.5 text-xs text-slate-500">
                                     {modules.length} modules · {totalLessons} lessons
                                 </p>
                             </div>
@@ -284,7 +334,7 @@ const CourseDetails = () => {
                                             Object.fromEntries(modules.map((m) => [m.id, !allOpen]))
                                         );
                                     }}
-                                    className="text-xs font-bold text-[#0B1F3A] hover:text-[#1D4ED8]"
+                                    className="text-xs font-bold text-blue-700 hover:text-violet-700"
                                 >
                                     {modules.every((m) => expandedModules[m.id]) ? "Collapse all" : "Expand all"}
                                 </button>
@@ -307,21 +357,21 @@ const CourseDetails = () => {
                                                 onClick={() =>
                                                     setExpandedModules((prev) => ({ ...prev, [mod.id]: !prev[mod.id] }))
                                                 }
-                                                className="flex w-full items-center justify-between gap-3 bg-slate-50 px-4 py-3.5 text-left hover:bg-slate-100"
+                                                className="flex w-full items-center justify-between gap-2.5 bg-slate-50 px-3.5 py-3 text-left hover:bg-slate-100 sm:px-4 sm:py-3.5"
                                             >
-                                                <div className="flex items-center gap-2.5 min-w-0">
-                                                    {open ? <ChevronDown size={17} className="shrink-0 text-slate-500" /> : <ChevronRight size={17} className="shrink-0 text-slate-500" />}
-                                                    <span className="truncate text-sm font-bold text-slate-900">
+                                                <div className="flex min-w-0 items-center gap-2">
+                                                    {open ? <ChevronDown size={16} className="shrink-0 text-slate-500" /> : <ChevronRight size={16} className="shrink-0 text-slate-500" />}
+                                                    <span className="truncate text-xs font-bold text-slate-900 sm:text-sm">
                                                         Module {idx + 1}: {mod.title}
                                                     </span>
                                                 </div>
-                                                <Badge variant="neutral" className="shrink-0">
+                                                <Badge variant="neutral" className="shrink-0 text-[11px]">
                                                     {modLessons.length} {modLessons.length === 1 ? "lesson" : "lessons"}
                                                 </Badge>
                                             </button>
 
                                             {open && (
-                                                <div className="divide-y divide-slate-100 px-4 py-2">
+                                                <div className="divide-y divide-slate-100 px-3.5 py-1.5 sm:px-4 sm:py-2">
                                                     {mod.description && (
                                                         <p className="py-2 text-xs text-slate-500">{mod.description}</p>
                                                     )}
@@ -329,12 +379,12 @@ const CourseDetails = () => {
                                                         <p className="py-3 text-xs text-slate-400">No lessons in this module yet.</p>
                                                     ) : (
                                                         modLessons.map((lesson, lIdx) => (
-                                                            <div key={lesson.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                                                                <span className="inline-flex items-center gap-2 text-slate-700">
-                                                                    <FileText size={15} className="text-slate-400" />
-                                                                    {lIdx + 1}. {lesson.title}
+                                                            <div key={lesson.id} className="flex items-center justify-between gap-3 py-2 text-xs sm:py-2.5 sm:text-sm">
+                                                                <span className="inline-flex min-w-0 items-center gap-2 text-slate-700">
+                                                                    <FileText size={14} className="shrink-0 text-slate-400" />
+                                                                    <span className="truncate">{lIdx + 1}. {lesson.title}</span>
                                                                 </span>
-                                                                <span className="text-xs text-slate-400">
+                                                                <span className="shrink-0 text-[11px] text-slate-400 sm:text-xs">
                                                                     {lesson.duration_minutes || 5} min
                                                                 </span>
                                                             </div>
@@ -353,10 +403,10 @@ const CourseDetails = () => {
                     <CourseReviews courseId={id} />
                 </div>
 
-                {/* Right Enrollment Sidebar */}
-                <aside className="lg:col-span-4">
-                    <div className="sticky top-22 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                        <div className="aspect-video bg-slate-100">
+                {/* Right Enrollment Sidebar (Appears right after hero on phones) */}
+                <aside className="order-first lg:order-last lg:col-span-4">
+                    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-22">
+                        <div className="aspect-[16/9] bg-slate-100 sm:aspect-video">
                             {resolveCourseThumbnail(course.thumbnail_url) ? (
                                 <img
                                     src={resolveCourseThumbnail(course.thumbnail_url)}
@@ -373,15 +423,15 @@ const CourseDetails = () => {
                             )}
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             {error && (
-                                <div className="mb-4">
+                                <div className="mb-3 sm:mb-4">
                                     <ErrorBanner message={error} />
                                 </div>
                             )}
 
                             {message && (
-                                <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
+                                <div className="mb-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-800 sm:mb-4 sm:text-sm">
                                     {message}
                                 </div>
                             )}
@@ -389,7 +439,7 @@ const CourseDetails = () => {
                             {isEnrolled || message ? (
                                 <Link
                                     to={`/student/courses/${id}/learn`}
-                                    className="inline-flex w-full items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+                                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
                                 >
                                     Continue Learning
                                 </Link>
@@ -399,34 +449,34 @@ const CourseDetails = () => {
                                     size="lg"
                                     loading={enrolling}
                                     onClick={handleEnroll}
-                                    className="w-full"
+                                    className="min-h-[44px] w-full"
                                 >
                                     {isAuthenticated ? "Enroll in This Course" : "Log In to Enroll"}
                                 </Button>
                             )}
 
-                            <p className="mt-3 text-center text-xs text-slate-500">
+                            <p className="mt-2.5 text-center text-xs text-slate-500">
                                 {isAuthenticated && user?.role !== "student"
                                     ? "Switch to a student account to enroll."
                                     : "Full access to lessons, exercises, quizzes, and certificate."}
                             </p>
 
-                            <div className="mt-6 space-y-3 border-t border-slate-200 pt-5 text-sm text-slate-600">
-                                <div className="flex items-center gap-3">
-                                    <Clock size={16} className="text-[#0B1F3A]" />
-                                    <span>{course.duration_minutes || 0} minutes total length</span>
+                            <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs text-slate-600 sm:mt-5 sm:grid-cols-1 sm:gap-3 sm:pt-5 sm:text-sm">
+                                <div className="flex items-center gap-2 sm:gap-3">
+                                    <Clock size={15} className="shrink-0 text-blue-700" />
+                                    <span>{course.duration_minutes || 0} min total</span>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <Layers3 size={16} className="text-[#0B1F3A]" />
-                                    <span>{modules.length} modules, {totalLessons} lessons</span>
+                                <div className="flex items-center gap-2 sm:gap-3">
+                                    <Layers3 size={15} className="shrink-0 text-blue-700" />
+                                    <span>{modules.length} mod · {totalLessons} lessons</span>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <Code2 size={16} className="text-[#0B1F3A]" />
-                                    <span>Interactive browser code editor</span>
+                                <div className="flex items-center gap-2 sm:gap-3">
+                                    <Code2 size={15} className="shrink-0 text-violet-700" />
+                                    <span>Live code editor</span>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <Award size={16} className="text-[#0B1F3A]" />
-                                    <span>Verifiable PDF completion certificate</span>
+                                <div className="flex items-center gap-2 sm:gap-3">
+                                    <Award size={15} className="shrink-0 text-violet-700" />
+                                    <span>PDF certificate</span>
                                 </div>
                             </div>
                         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import {
     LayoutDashboard,
     BookOpen,
@@ -15,6 +15,15 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { BrandMark } from "../components/ui";
+import MobileBottomNav from "../components/navigation/MobileBottomNav";
+
+const bottomNavItems = [
+    { label: "Home", to: "/student/dashboard", icon: LayoutDashboard, end: true },
+    { label: "Courses", to: "/student/my-courses", icon: BookOpen },
+    { label: "Quizzes", to: "/student/assessments", icon: ClipboardList },
+    { label: "Certs", to: "/student/certificates", icon: Award },
+    { label: "Profile", to: "/student/profile", icon: UserRound }
+];
 
 const navigationItems = [
     { name: "Dashboard", path: "/student/dashboard", icon: LayoutDashboard },
@@ -28,7 +37,13 @@ const navigationItems = [
 const StudentLayout = () => {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const isFocusWorkspace =
+        location.pathname.includes("/learn") ||
+        location.pathname.includes("/exercises") ||
+        location.pathname.startsWith("/student/quizzes/");
 
     const handleLogout = () => {
         logout();
@@ -135,11 +150,19 @@ const StudentLayout = () => {
                 {renderSidebar()}
             </aside>
 
-            <div className="min-h-screen pt-14 lg:pl-64 lg:pt-0">
+            <div className={`min-h-screen pt-14 lg:pl-64 lg:pt-0 ${isFocusWorkspace ? "" : "pb-16 lg:pb-0"}`}>
                 <main className="min-h-screen">
                     <Outlet />
                 </main>
             </div>
+
+            {!isFocusWorkspace && (
+                <MobileBottomNav
+                    items={bottomNavItems}
+                    breakpointClass="lg:hidden"
+                    ariaLabel="Student mobile navigation"
+                />
+            )}
         </div>
     );
 };

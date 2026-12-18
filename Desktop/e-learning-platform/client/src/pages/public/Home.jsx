@@ -113,12 +113,12 @@ const Home = () => {
     return (
         <div className="bg-[#F8FAFC]">
             {/* SECTION B — HERO */}
-            <section className="lh-hero-surface border-b border-white/10 pb-12 pt-10 text-white lg:pt-14">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="grid items-center gap-10 lg:grid-cols-12">
+            <section className="lh-hero-surface border-b border-white/10 pb-8 pt-6 text-white sm:pb-12 sm:pt-10 lg:pt-14">
+                <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+                    <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
                         {/* Hero Copy */}
                         <div className="lg:col-span-5">
-                            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+                            <h1 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
                                 Learn Skills.
                                 <br />
                                 Advance Your
@@ -126,21 +126,21 @@ const Home = () => {
                                 <span className="text-[#FACC15]">Future.</span>
                             </h1>
 
-                            <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">
                                 LearnHub is an interactive e-learning platform where you study structured programming lessons, run real code in the browser, and earn verifiable certificates.
                             </p>
 
-                            <div className="mt-7 flex flex-wrap items-center gap-3">
+                            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
                                 <Link
                                     to="/courses"
-                                    className="inline-flex items-center gap-2 rounded-lg bg-[#FACC15] px-5 py-3 text-sm font-bold text-[#07172D] transition hover:bg-[#FDE047]"
+                                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#FACC15] px-4 py-2.5 text-sm font-bold text-[#07172D] transition hover:bg-[#FDE047] sm:px-5 sm:py-3"
                                 >
                                     Explore Courses
                                     <ArrowRight size={16} />
                                 </Link>
                                 <Link
                                     to={isAuthenticated ? dashboardRoute : "/register"}
-                                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/12"
+                                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/12 sm:px-5 sm:py-3"
                                 >
                                     {isAuthenticated ? "My Workspace" : "Start Learning"}
                                     <span className="flex h-5 w-5 items-center justify-center rounded-full border border-white/40">
@@ -152,7 +152,7 @@ const Home = () => {
                             {/* Compact Interactive Code Lab Card (below hero buttons) */}
                             <Link
                                 to="/playground"
-                                className="lh-glass-card group mt-5 flex items-center justify-between gap-4 rounded-xl p-4 transition hover:border-[#FACC15]/50"
+                                className="lh-glass-card group mt-4 flex items-center justify-between gap-3 rounded-xl p-3.5 transition hover:border-[#FACC15]/50 sm:mt-5 sm:gap-4 sm:p-4"
                             >
                                 <div className="flex min-w-0 items-start gap-3">
                                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FACC15]/15 text-[#FACC15] ring-1 ring-[#FACC15]/30">
@@ -180,7 +180,7 @@ const Home = () => {
                                 <img
                                     src={heroStudentImg}
                                     alt="Student coding on LearnHub"
-                                    className="h-[290px] w-full object-cover object-center sm:h-[370px] lg:h-[420px]"
+                                    className="h-52 w-full object-cover object-center sm:h-[360px] lg:h-[420px]"
                                 />
                             </div>
                         </div>
@@ -190,49 +190,49 @@ const Home = () => {
 
             {/* REAL PLATFORM STATISTICS (LIVE FROM MYSQL) */}
             {platformSummary && (
-                <section className="border-b border-slate-200 bg-white py-5">
-                    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 text-center sm:grid-cols-5 sm:px-6 lg:px-8">
+                <section className="border-b border-slate-200 bg-white py-4 sm:py-5">
+                    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-3.5 text-center sm:grid-cols-5 sm:gap-4 sm:px-6 lg:px-8">
                         <div>
-                            <p className="font-display text-2xl font-extrabold text-[#07172D]">
+                            <p className="font-display text-xl font-extrabold text-[#07172D] sm:text-2xl">
                                 {platformSummary.publishedCourses}
                             </p>
-                            <p className="text-xs font-semibold text-slate-500">Published Courses</p>
+                            <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Published Courses</p>
                         </div>
                         <div>
-                            <p className="font-display text-2xl font-extrabold text-[#07172D]">
+                            <p className="font-display text-xl font-extrabold text-[#07172D] sm:text-2xl">
                                 {platformSummary.totalCategories}
                             </p>
-                            <p className="text-xs font-semibold text-slate-500">Learning Categories</p>
+                            <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Learning Categories</p>
                         </div>
                         <div>
-                            <p className="font-display text-2xl font-extrabold text-[#07172D]">
+                            <p className="font-display text-xl font-extrabold text-[#07172D] sm:text-2xl">
                                 {platformSummary.totalLessons}
                             </p>
-                            <p className="text-xs font-semibold text-slate-500">Structured Lessons</p>
+                            <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Structured Lessons</p>
                         </div>
                         <div>
-                            <p className="font-display text-2xl font-extrabold text-[#07172D]">
+                            <p className="font-display text-xl font-extrabold text-[#07172D] sm:text-2xl">
                                 {platformSummary.totalExercises}
                             </p>
-                            <p className="text-xs font-semibold text-slate-500">Coding Exercises</p>
+                            <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Coding Exercises</p>
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <p className="font-display text-2xl font-extrabold text-[#07172D]">
+                            <p className="font-display text-xl font-extrabold text-[#07172D] sm:text-2xl">
                                 {platformSummary.totalQuizzes}
                             </p>
-                            <p className="text-xs font-semibold text-slate-500">Course Quizzes</p>
+                            <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Course Quizzes</p>
                         </div>
                     </div>
                 </section>
             )}
 
             {/* SECTION C — INTERACTIVE EXPLORE COURSES */}
-            <section id="categories" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+            <section id="categories" className="mx-auto max-w-7xl px-3.5 py-9 sm:px-6 sm:py-14 lg:px-8">
                 <div className="text-center">
-                    <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#07172D]">
+                    <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#07172D] sm:text-3xl">
                         Explore Courses
                     </h2>
-                    <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500">
+                    <p className="mx-auto mt-1.5 max-w-xl text-xs text-slate-500 sm:mt-2 sm:text-sm">
                         Search by topic or select a category to discover published LearnHub courses.
                     </p>
                 </div>
@@ -265,11 +265,11 @@ const Home = () => {
                     </div>
 
                     {categories.length > 0 && (
-                        <div className="flex flex-wrap items-center justify-center gap-2">
+                        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:pb-0">
                             <button
                                 type="button"
                                 onClick={() => setSelectedCategoryId("")}
-                                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+                                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                                     selectedCategoryId === ""
                                         ? "bg-[#0B1F3A] text-[#FACC15]"
                                         : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -282,7 +282,7 @@ const Home = () => {
                                     key={cat.id}
                                     type="button"
                                     onClick={() => setSelectedCategoryId(String(cat.id))}
-                                    className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+                                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                                         String(selectedCategoryId) === String(cat.id)
                                             ? "bg-[#FACC15] text-[#07172D]"
                                             : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -296,11 +296,11 @@ const Home = () => {
                 </div>
 
                 {/* Courses Grid */}
-                <div className="mt-9">
+                <div className="mt-6 sm:mt-9">
                     {loading ? (
                         <CardSkeleton count={4} />
                     ) : filteredCourses.length > 0 ? (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                             {filteredCourses.map((course) => (
                                 <CourseCard key={course.id} course={course} />
                             ))}
@@ -360,15 +360,15 @@ const Home = () => {
                                 View All Categories <ArrowRight size={13} />
                             </Link>
                         </div>
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
                             {categories.slice(0, 6).map((cat) => (
                                 <Link
                                     key={cat.id}
                                     to={`/courses?categoryId=${cat.id}`}
-                                    className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                                    className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
                                 >
                                     {cat.image_url && (
-                                        <div className="h-24 w-full overflow-hidden bg-[#0B1F3A]">
+                                        <div className="h-20 w-full overflow-hidden bg-[#0B1F3A] sm:h-24">
                                             <img
                                                 src={cat.image_url}
                                                 alt={cat.name}
@@ -376,8 +376,8 @@ const Home = () => {
                                             />
                                         </div>
                                     )}
-                                    <div className="p-3">
-                                        <p className="truncate text-xs font-bold text-[#07172D] group-hover:text-[#1D4ED8]">
+                                    <div className="p-2.5 sm:p-3">
+                                        <p className="truncate text-xs font-bold text-[#07172D] group-hover:text-blue-700">
                                             {cat.name}
                                         </p>
                                         <p className="mt-0.5 text-[11px] text-slate-500">

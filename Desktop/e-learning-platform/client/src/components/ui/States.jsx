@@ -2,17 +2,17 @@ import { AlertCircle, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react"
 import Button from "./Button";
 
 export const EmptyState = ({ icon: Icon, title, description, action }) => (
-    <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+    <div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center sm:px-6 sm:py-14">
         {Icon && (
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#FACC15]">
-                <Icon size={22} />
+            <div className="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#FACC15] sm:mb-4 sm:h-12 sm:w-12">
+                <Icon size={21} />
             </div>
         )}
-        <h3 className="text-base font-bold text-slate-900">{title}</h3>
+        <h3 className="text-sm font-bold text-slate-900 sm:text-base">{title}</h3>
         {description && (
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">{description}</p>
+            <p className="mx-auto mt-1.5 max-w-md text-xs text-slate-500 sm:text-sm">{description}</p>
         )}
-        {action && <div className="mt-5">{action}</div>}
+        {action && <div className="mt-4 sm:mt-5">{action}</div>}
     </div>
 );
 
@@ -34,11 +34,11 @@ export const ErrorBanner = ({ message, onRetry }) => {
 };
 
 export const CardSkeleton = ({ count = 4 }) => (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
         {Array.from({ length: count }).map((_, idx) => (
             <div key={idx} className="animate-pulse overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div className="h-40 bg-slate-200" />
-                <div className="space-y-3 p-4">
+                <div className="h-32 bg-slate-200 sm:h-40" />
+                <div className="space-y-2.5 p-3.5 sm:space-y-3 sm:p-4">
                     <div className="h-4 w-3/4 rounded bg-slate-200" />
                     <div className="h-3 w-full rounded bg-slate-200" />
                     <div className="h-3 w-2/3 rounded bg-slate-200" />
@@ -49,11 +49,12 @@ export const CardSkeleton = ({ count = 4 }) => (
     </div>
 );
 
-export const StatCard = ({ label, value, helper, icon: Icon, tone = "navy" }) => {
+export const StatCard = ({ label, value, helper, icon: Icon, tone = "navy", className = "" }) => {
     const tones = {
         navy: "bg-[#0B1F3A] text-[#FACC15]",
         gold: "bg-[#FACC15]/20 text-[#926B00]",
-        blue: "bg-[#0B1F3A] text-[#FACC15]",
+        blue: "bg-blue-50 text-blue-700",
+        violet: "bg-violet-50 text-violet-700",
         emerald: "bg-emerald-50 text-emerald-700",
         amber: "bg-[#FACC15]/20 text-[#926B00]",
         slate: "bg-slate-100 text-slate-700",
@@ -61,23 +62,23 @@ export const StatCard = ({ label, value, helper, icon: Icon, tone = "navy" }) =>
     };
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div className="flex items-start justify-between gap-3">
-                <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className={`rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs sm:p-5 ${className}`}>
+            <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+                <div className="min-w-0">
+                    <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
                         {label}
                     </p>
-                    <p className="mt-2 text-2xl font-extrabold tabular-nums text-[#07172D] sm:text-3xl">
+                    <p className="mt-1 text-xl font-extrabold tabular-nums text-[#07172D] sm:mt-2 sm:text-3xl">
                         {value}
                     </p>
                 </div>
                 {Icon && (
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tones[tone] || tones.navy}`}>
-                        <Icon size={20} />
+                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 ${tones[tone] || tones.navy}`}>
+                        <Icon size={17} className="sm:h-5 sm:w-5" />
                     </div>
                 )}
             </div>
-            {helper && <p className="mt-2.5 text-xs text-slate-500">{helper}</p>}
+            {helper && <p className="mt-1.5 truncate text-[11px] text-slate-500 sm:mt-2.5 sm:text-xs">{helper}</p>}
         </div>
     );
 };

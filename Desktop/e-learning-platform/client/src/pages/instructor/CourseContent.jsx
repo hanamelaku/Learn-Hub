@@ -276,7 +276,7 @@ const CourseContent = () => {
                 }
             />
 
-            <div className="mx-auto max-w-5xl space-y-5 px-5 sm:px-8">
+            <div className="mx-auto max-w-5xl space-y-5 px-3.5 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} onRetry={loadContent} />}
 
                 {showModuleForm && (

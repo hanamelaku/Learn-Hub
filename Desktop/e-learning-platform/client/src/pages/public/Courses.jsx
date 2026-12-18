@@ -118,72 +118,74 @@ const Courses = () => {
                 breadcrumbs={[{ label: "Home", to: "/" }, { label: "Explore Courses" }]}
             />
 
-            <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-3.5 pb-14 sm:px-6 sm:pb-16 lg:px-8">
                 {/* Filter & Search Toolbar */}
-                <div className="mb-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+                <div className="mb-5 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs sm:mb-6 sm:p-5">
+                    <div className="grid grid-cols-1 gap-2.5 sm:gap-3 md:grid-cols-12">
                         <div className="md:col-span-5">
                             <SearchInput
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 onClear={() => setSearch("")}
-                                placeholder="Search courses, topics, lessons, exercises..."
+                                placeholder="Search courses, topics, lessons..."
                             />
                         </div>
 
-                        <div className="md:col-span-3">
-                            <Select
-                                aria-label="Filter by category"
-                                value={categoryId}
-                                onChange={(e) => setCategoryId(e.target.value)}
-                            >
-                                <option value="">All Categories</option>
-                                {categories.map((cat) => (
-                                    <option key={cat.id} value={cat.id}>
-                                        {cat.name}
-                                    </option>
-                                ))}
-                            </Select>
-                        </div>
+                        <div className="grid grid-cols-2 gap-2.5 md:col-span-7 md:grid-cols-3 md:gap-3">
+                            <div>
+                                <Select
+                                    aria-label="Filter by category"
+                                    value={categoryId}
+                                    onChange={(e) => setCategoryId(e.target.value)}
+                                >
+                                    <option value="">All Categories</option>
+                                    {categories.map((cat) => (
+                                        <option key={cat.id} value={cat.id}>
+                                            {cat.name}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </div>
 
-                        <div className="md:col-span-2">
-                            <Select
-                                aria-label="Filter by difficulty"
-                                value={difficulty}
-                                onChange={(e) => setDifficulty(e.target.value)}
-                            >
-                                <option value="">All Levels</option>
-                                <option value="beginner">Beginner</option>
-                                <option value="intermediate">Intermediate</option>
-                                <option value="advanced">Advanced</option>
-                            </Select>
-                        </div>
+                            <div>
+                                <Select
+                                    aria-label="Filter by difficulty"
+                                    value={difficulty}
+                                    onChange={(e) => setDifficulty(e.target.value)}
+                                >
+                                    <option value="">All Levels</option>
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </Select>
+                            </div>
 
-                        <div className="md:col-span-2">
-                            <Select
-                                aria-label="Sort courses"
-                                value={sortBy}
-                                onChange={(e) => setSortBy(e.target.value)}
-                            >
-                                <option value="newest">Sort: Newest</option>
-                                <option value="popular">Sort: Most Popular</option>
-                                <option value="title_asc">Title: A–Z</option>
-                                <option value="duration_asc">Duration: Shortest</option>
-                                <option value="duration_desc">Duration: Longest</option>
-                            </Select>
+                            <div className="col-span-2 md:col-span-1">
+                                <Select
+                                    aria-label="Sort courses"
+                                    value={sortBy}
+                                    onChange={(e) => setSortBy(e.target.value)}
+                                >
+                                    <option value="newest">Sort: Newest</option>
+                                    <option value="popular">Sort: Most Popular</option>
+                                    <option value="title_asc">Title: A–Z</option>
+                                    <option value="duration_asc">Duration: Shortest</option>
+                                    <option value="duration_desc">Duration: Longest</option>
+                                </Select>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Quick category chips */}
+                    {/* Quick category chips (horizontally scrollable on small phones) */}
                     {categories.length > 0 && (
-                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                        <div className="mt-3.5 flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 pt-3 pb-0.5 sm:mt-4 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pt-3.5">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-500">
                                 <SlidersHorizontal size={13} /> Topics:
                             </span>
                             <button
                                 type="button"
                                 onClick={() => setCategoryId("")}
-                                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                                className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
                                     !categoryId
                                         ? "bg-[#0B1F3A] text-[#FACC15]"
                                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -196,9 +198,9 @@ const Courses = () => {
                                     key={cat.id}
                                     type="button"
                                     onClick={() => setCategoryId(String(cat.id))}
-                                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                                    className={`shrink-0 rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
                                         String(categoryId) === String(cat.id)
-                                            ? "bg-[#FACC15] text-[#07172D] font-bold"
+                                            ? "bg-[#FACC15] font-bold text-[#07172D]"
                                             : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                                     }`}
                                 >
@@ -238,7 +240,7 @@ const Courses = () => {
                     <CardSkeleton count={6} />
                 ) : paginatedCourses.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                             {paginatedCourses.map((course) => (
                                 <CourseCard key={course.id} course={course} />
                             ))}

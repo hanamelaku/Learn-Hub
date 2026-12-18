@@ -103,7 +103,7 @@ const InstructorCourses = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-5 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} onRetry={loadCourses} />}
 
                 <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row">

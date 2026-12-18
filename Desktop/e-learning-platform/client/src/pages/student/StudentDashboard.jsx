@@ -92,11 +92,11 @@ const StudentDashboard = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
+            <div className="mx-auto flex max-w-7xl flex-col gap-5 px-3.5 sm:gap-8 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} onRetry={fetchDashboard} />}
 
                 {/* Key Metrics */}
-                <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                <section className="order-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:order-1 lg:grid-cols-5">
                     <StatCard
                         label="Enrolled Courses"
                         value={loading ? "—" : statistics.enrolledCourses}
@@ -127,12 +127,13 @@ const StudentDashboard = () => {
                         value={loading ? "—" : statistics.certificates}
                         icon={Award}
                         tone="blue"
+                        className="col-span-2 sm:col-span-1"
                     />
                 </section>
 
                 {/* Continue Learning (Prioritized) */}
                 {expandedCard !== "lessons" && expandedCard !== "assessments" && (
-                <section className={expandedCard === "courses" ? "rounded-xl border border-[#0B1F3A]/30 bg-white p-5 shadow-md ring-1 ring-[#FACC15]/40" : ""}>
+                <section className={`order-1 lg:order-2 ${expandedCard === "courses" ? "rounded-xl border border-[#0B1F3A]/30 bg-white p-4 shadow-md ring-1 ring-[#FACC15]/40 sm:p-5" : ""}`}>
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-lg font-bold text-slate-900">Continue Learning</h2>
@@ -161,7 +162,7 @@ const StudentDashboard = () => {
                             ))}
                         </div>
                     ) : courses.length > 0 ? (
-                        <div className={`grid gap-4 ${expandedCard === "courses" ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
+                        <div className={`grid gap-3.5 sm:gap-4 ${expandedCard === "courses" ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
                             {(expandedCard === "courses" ? courses : courses.slice(0, 4)).map((course) => {
                                 const resumeUrl = course.last_accessed_lesson_id
                                     ? `/student/courses/${course.id}/learn?lessonId=${course.last_accessed_lesson_id}`
@@ -171,7 +172,7 @@ const StudentDashboard = () => {
                                 return (
                                     <article
                                         key={course.enrollment_id}
-                                        className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-300"
+                                        className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-slate-300 sm:p-5"
                                     >
                                         <div>
                                             <div className="flex items-start justify-between gap-3">
@@ -236,7 +237,7 @@ const StudentDashboard = () => {
 
                 {/* Recently Accessed & Quiz/Exercise Activity */}
                 {expandedCard !== "courses" && (
-                <div className={`grid gap-6 ${expandedCard === "lessons" || expandedCard === "assessments" ? "grid-cols-1" : "lg:grid-cols-2"}`}>
+                <div className={`order-3 grid gap-5 sm:gap-6 ${expandedCard === "lessons" || expandedCard === "assessments" ? "grid-cols-1" : "lg:grid-cols-2"}`}>
                     {expandedCard !== "assessments" && (
                     <ExpandablePanel
                         isExpanded={expandedCard === "lessons"}

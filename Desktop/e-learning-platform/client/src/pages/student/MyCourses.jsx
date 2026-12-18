@@ -78,7 +78,7 @@ const MyCourses = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-6 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:space-y-6 sm:px-6 lg:px-8">
                 {/* Tabs & Search */}
                 <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
                     <div className="flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ const MyCourses = () => {
                 {loading ? (
                     <CardSkeleton count={3} />
                 ) : filtered.length > 0 ? (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                         {filtered.map((enrollment) => {
                             const isDone =
                                 enrollment.status === "completed" ||
@@ -130,7 +130,7 @@ const MyCourses = () => {
                                     key={enrollment.enrollment_id}
                                     className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-md"
                                 >
-                                    <div className="relative aspect-video bg-slate-100">
+                                    <div className="relative aspect-[16/10] bg-slate-100 sm:aspect-video">
                                         {resolveCourseThumbnail(enrollment.thumbnail_url) ? (
                                             <img
                                                 src={resolveCourseThumbnail(enrollment.thumbnail_url)}
@@ -155,7 +155,7 @@ const MyCourses = () => {
                                         </div>
                                     </div>
 
-                                    <div className="flex flex-1 flex-col p-5">
+                                    <div className="flex flex-1 flex-col p-3.5 sm:p-5">
                                         <h3 className="text-base font-bold text-slate-900">
                                             {enrollment.title}
                                         </h3>

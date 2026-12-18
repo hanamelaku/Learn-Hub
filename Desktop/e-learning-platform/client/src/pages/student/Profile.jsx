@@ -169,7 +169,7 @@ const Profile = () => {
                 subtitle="Manage your personal information, password security, and learning overview."
             />
 
-            <div className="mx-auto max-w-6xl space-y-6 px-5 sm:px-8">
+            <div className="mx-auto max-w-6xl space-y-5 px-3.5 sm:space-y-6 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} />}
 
                 {/* Student Learning Achievements Summary */}

@@ -133,7 +133,7 @@ const AdminCategories = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-5 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} />}
 
                 {showForm && (
@@ -173,17 +173,17 @@ const AdminCategories = () => {
                     </form>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
                     <p className="text-sm font-semibold text-slate-700">
                         {categories.length} {categories.length === 1 ? "category" : "categories"} configured
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-full items-center gap-2 sm:w-auto">
                         <SearchInput
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             onClear={() => setSearchTerm("")}
                             placeholder="Search categories..."
-                            className="w-64"
+                            className="min-w-0 flex-1 sm:w-64"
                         />
                         <Button variant="outline" onClick={loadCategories} disabled={loading} aria-label="Refresh">
                             <RefreshCw size={15} className={loading ? "animate-spin" : ""} />

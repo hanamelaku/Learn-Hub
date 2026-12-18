@@ -134,7 +134,7 @@ const AdminUsers = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-5 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} onRetry={loadUsers} />}
 
                 {showForm && (
@@ -203,28 +203,30 @@ const AdminUsers = () => {
                     </form>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:p-4">
                     <SearchInput
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         onClear={() => setSearch("")}
                         placeholder="Search users by name or email..."
-                        className="min-w-[220px] flex-1"
+                        className="w-full min-w-0 sm:min-w-[220px] sm:flex-1"
                     />
-                    <Select
-                        aria-label="Filter by role"
-                        value={roleFilter}
-                        onChange={(e) => setRoleFilter(e.target.value)}
-                        className="w-44"
-                    >
-                        <option value="">All Roles</option>
-                        <option value="student">Students</option>
-                        <option value="instructor">Instructors</option>
-                        <option value="admin">Admins</option>
-                    </Select>
-                    <Button variant="outline" onClick={loadUsers} aria-label="Refresh users">
-                        <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-                    </Button>
+                    <div className="flex items-center gap-2.5 sm:contents">
+                        <Select
+                            aria-label="Filter by role"
+                            value={roleFilter}
+                            onChange={(e) => setRoleFilter(e.target.value)}
+                            className="min-w-0 flex-1 sm:w-44 sm:flex-none"
+                        >
+                            <option value="">All Roles</option>
+                            <option value="student">Students</option>
+                            <option value="instructor">Instructors</option>
+                            <option value="admin">Admins</option>
+                        </Select>
+                        <Button variant="outline" onClick={loadUsers} aria-label="Refresh users">
+                            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+                        </Button>
+                    </div>
                 </div>
 
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">

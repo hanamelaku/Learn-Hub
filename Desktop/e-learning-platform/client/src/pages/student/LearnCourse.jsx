@@ -616,7 +616,7 @@ const LearnCourse = () => {
                 )}
 
                 {/* Center: Lesson Content + Code Playground */}
-                <main className={`min-w-0 ${expandedSection === "editor" ? "p-3 sm:p-5" : "p-5 sm:p-8"}`}>
+                <main className={`min-w-0 ${expandedSection === "editor" ? "p-2.5 sm:p-5" : "p-3.5 sm:p-6 lg:p-8"}`}>
                     {error && (
                         <div className="mb-5">
                             <ErrorBanner message={error} />
@@ -625,7 +625,7 @@ const LearnCourse = () => {
 
                     {/* Expanded Exercises Overview Panel */}
                     {expandedSection === "exercises" && (
-                        <section className="mx-auto mb-6 max-w-6xl rounded-xl border border-[#0B1F3A]/30 bg-white p-6 shadow-md ring-1 ring-[#FACC15]/40">
+                        <section className="mx-auto mb-6 max-w-6xl rounded-xl border border-[#0B1F3A]/30 bg-white p-4 shadow-md ring-1 ring-[#FACC15]/40 sm:p-6">
                             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                                 <div>
                                     <p className="text-xs font-bold uppercase tracking-wider text-[#926B00]">
@@ -707,7 +707,7 @@ const LearnCourse = () => {
 
                     {/* Expanded Quizzes Overview Panel */}
                     {expandedSection === "quizzes" && (
-                        <section className="mx-auto mb-6 max-w-6xl rounded-xl border border-[#0B1F3A]/30 bg-white p-6 shadow-md ring-1 ring-[#FACC15]/40">
+                        <section className="mx-auto mb-6 max-w-6xl rounded-xl border border-[#0B1F3A]/30 bg-white p-4 shadow-md ring-1 ring-[#FACC15]/40 sm:p-6">
                             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                                 <div>
                                     <p className="text-xs font-bold uppercase tracking-wider text-[#926B00]">

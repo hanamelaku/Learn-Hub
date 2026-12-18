@@ -14,6 +14,15 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { BrandMark } from "../components/ui";
+import MobileBottomNav from "../components/navigation/MobileBottomNav";
+
+const bottomNavItems = [
+    { label: "Home", to: "/admin/dashboard", icon: LayoutDashboard, end: true },
+    { label: "Users", to: "/admin/users", icon: Users },
+    { label: "Courses", to: "/admin/courses", icon: BookOpen },
+    { label: "Categories", to: "/admin/categories", icon: Tags },
+    { label: "Profile", to: "/admin/profile", icon: UserRound }
+];
 
 const links = [
     { label: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
@@ -121,11 +130,17 @@ const AdminLayout = () => {
                 {renderSidebar()}
             </aside>
 
-            <div className="min-h-screen pt-14 lg:pl-64 lg:pt-0">
+            <div className="min-h-screen pt-14 pb-16 lg:pl-64 lg:pt-0 lg:pb-0">
                 <main className="min-h-screen">
                     <Outlet />
                 </main>
             </div>
+
+            <MobileBottomNav
+                items={bottomNavItems}
+                breakpointClass="lg:hidden"
+                ariaLabel="Admin mobile navigation"
+            />
         </div>
     );
 };

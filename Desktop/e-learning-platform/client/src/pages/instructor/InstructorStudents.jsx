@@ -43,7 +43,7 @@ const InstructorStudents = () => {
                         aria-label="Filter by course"
                         value={courseFilter}
                         onChange={(e) => setCourseFilter(e.target.value)}
-                        className="min-w-[210px]"
+                        className="w-full sm:min-w-[210px]"
                     >
                         <option value="">All Courses ({courses.length})</option>
                         {courses.map((c) => (
@@ -55,10 +55,10 @@ const InstructorStudents = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-6 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:space-y-6 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} />}
 
-                <section className="rounded-xl border border-slate-200 bg-white p-6">
+                <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
                     <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900">
                         <Users size={18} className="text-[#0B1F3A]" />
                         Enrolled Students ({enrollments.length})

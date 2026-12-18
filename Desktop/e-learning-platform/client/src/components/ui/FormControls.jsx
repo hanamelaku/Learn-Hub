@@ -1,7 +1,7 @@
 import { Search, X } from "lucide-react";
 
 const baseInputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0B1F3A] focus:ring-3 focus:ring-[#FACC15]/30 disabled:bg-slate-50 disabled:text-slate-500";
+    "min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0B1F3A] focus:ring-3 focus:ring-[#FACC15]/30 disabled:bg-slate-50 disabled:text-slate-500 sm:text-sm";
 
 export const Input = ({ label, id, error, helper, className = "", required, ...props }) => (
     <div className={className}>
@@ -70,7 +70,7 @@ export const SearchInput = ({ value, onChange, placeholder = "Search...", classN
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0B1F3A] focus:ring-3 focus:ring-[#FACC15]/30"
+            className="min-h-[42px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-10 pr-9 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0B1F3A] focus:ring-3 focus:ring-[#FACC15]/30 sm:text-sm"
         />
         {value && onClear && (
             <button

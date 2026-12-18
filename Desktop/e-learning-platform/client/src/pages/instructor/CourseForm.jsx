@@ -129,7 +129,7 @@ const CourseForm = () => {
                 ]}
             />
 
-            <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <div className="mx-auto max-w-4xl px-3.5 sm:px-6 lg:px-8">
                 {error && (
                     <div className="mb-5">
                         <ErrorBanner message={error} />

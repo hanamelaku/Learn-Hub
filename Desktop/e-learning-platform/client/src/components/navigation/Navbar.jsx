@@ -43,7 +43,7 @@ const Navbar = () => {
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07172D]/95 backdrop-blur-md">
             <nav
                 aria-label="Primary navigation"
-                className="mx-auto flex h-17 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+                className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3.5 sm:px-6 md:h-17 lg:px-8"
             >
                 <Link to="/" onClick={closeMenu} className="shrink-0">
                     <BrandMark subtitle="Learn Anytime, Anywhere" tone="dark" />
@@ -136,7 +136,7 @@ const Navbar = () => {
 
             {/* Mobile drawer */}
             {menuOpen && (
-                <div className="border-t border-white/10 bg-[#07172D] px-4 py-4 md:hidden">
+                <div className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-white/10 bg-[#07172D] px-4 py-3.5 shadow-xl md:hidden">
                     <div className="flex flex-col gap-1">
                         <Link
                             to="/"

@@ -101,9 +101,9 @@ const Categories = () => {
                 }
             />
 
-            <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl space-y-6 px-3.5 sm:space-y-8 sm:px-6 lg:px-8">
                 {/* Search toolbar */}
-                <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center sm:gap-4 sm:p-4">
                     <SearchInput
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -128,21 +128,21 @@ const Categories = () => {
 
                 {/* Categories Grid */}
                 {loading ? (
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                         {Array.from({ length: 6 }).map((_, idx) => (
                             <div
                                 key={idx}
-                                className="h-44 animate-pulse rounded-xl border border-slate-200 bg-white p-6"
+                                className="h-40 animate-pulse rounded-xl border border-slate-200 bg-white p-4 sm:h-44 sm:p-6"
                             >
-                                <div className="h-11 w-11 rounded-lg bg-slate-200" />
-                                <div className="mt-4 h-4 w-1/2 rounded bg-slate-200" />
+                                <div className="h-10 w-10 rounded-lg bg-slate-200 sm:h-11 sm:w-11" />
+                                <div className="mt-3.5 h-4 w-1/2 rounded bg-slate-200 sm:mt-4" />
                                 <div className="mt-2 h-3 w-full rounded bg-slate-200" />
                                 <div className="mt-2 h-3 w-2/3 rounded bg-slate-200" />
                             </div>
                         ))}
                     </div>
                 ) : filteredCategories.length > 0 ? (
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                         {filteredCategories.map((cat) => {
                             const count =
                                 typeof cat.course_count === "number"
@@ -155,13 +155,13 @@ const Categories = () => {
                                     key={cat.id}
                                     className={`flex flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-xs transition ${
                                         isSelected
-                                            ? "border-[#0B1F3A] ring-2 ring-[#FACC15]"
-                                            : "border-slate-200 hover:border-slate-300 hover:shadow-md"
+                                            ? "border-blue-600 ring-2 ring-blue-500/25"
+                                            : "border-slate-200 hover:border-blue-200 hover:shadow-md"
                                     }`}
                                 >
                                     <div>
                                         {cat.image_url ? (
-                                            <div className="relative h-36 w-full overflow-hidden bg-[#0B1F3A]">
+                                            <div className="relative h-24 w-full overflow-hidden bg-[#0B1F3A] sm:h-32">
                                                 <img
                                                     src={cat.image_url}
                                                     alt={cat.name}
@@ -169,18 +169,18 @@ const Categories = () => {
                                                 />
                                                 <Badge
                                                     variant={count > 0 ? "primary" : "neutral"}
-                                                    className="absolute right-3 top-3 shadow-xs"
+                                                    className="absolute right-2.5 top-2.5 shadow-xs sm:right-3 sm:top-3"
                                                 >
                                                     {count} {count === 1 ? "course" : "courses"}
                                                 </Badge>
                                             </div>
                                         ) : null}
 
-                                        <div className="p-6">
+                                        <div className="p-3.5 sm:p-5">
                                             {!cat.image_url && (
-                                                <div className="mb-4 flex items-start justify-between gap-3">
-                                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B1F3A] text-[#FACC15]">
-                                                        <FolderKanban size={20} />
+                                                <div className="mb-3 flex items-start justify-between gap-2 sm:mb-4 sm:gap-3">
+                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white sm:h-11 sm:w-11">
+                                                        <FolderKanban size={18} />
                                                     </div>
                                                     <Badge variant={count > 0 ? "primary" : "neutral"}>
                                                         {count} {count === 1 ? "course" : "courses"}
@@ -188,32 +188,32 @@ const Categories = () => {
                                                 </div>
                                             )}
 
-                                            <h2 className="font-display text-lg font-bold text-[#07172D]">
+                                            <h2 className="font-display text-sm font-bold text-[#07172D] sm:text-lg">
                                                 {cat.name}
                                             </h2>
-                                            <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                                            <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-600 sm:mt-1.5 sm:text-sm sm:leading-6">
                                                 {cat.description ||
                                                     `Explore structured courses, lessons, and practical exercises in ${cat.name}.`}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-6 py-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-3.5 py-2.5 sm:px-5 sm:py-3.5">
                                         <button
                                             type="button"
                                             onClick={() =>
                                                 setSelectedCategoryId(isSelected ? null : cat.id)
                                             }
-                                            className="text-xs font-bold text-[#0B1F3A] underline decoration-[#FACC15] decoration-2 underline-offset-4 hover:text-[#1D4ED8]"
+                                            className="min-h-[36px] text-xs font-bold text-blue-700 underline decoration-violet-400 decoration-2 underline-offset-4 hover:text-[#0B1F3A]"
                                         >
-                                            {isSelected ? "Hide Preview" : "Preview Courses"}
+                                            {isSelected ? "Hide" : "Preview"}
                                         </button>
 
                                         <Link
                                             to={`/courses?categoryId=${cat.id}`}
-                                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#132E52]"
+                                            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#132E52] sm:px-3.5 sm:py-2"
                                         >
-                                            Browse Courses
+                                            Browse
                                             <ArrowRight size={13} />
                                         </Link>
                                     </div>
@@ -253,26 +253,26 @@ const Categories = () => {
 
                 {/* Selected Category Courses Preview */}
                 {selectedCategory && (
-                    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-                        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 lg:p-8">
+                        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5 sm:mb-6 sm:pb-4">
                             <div>
-                                <p className="text-xs font-bold uppercase tracking-wider text-[#926B00]">
+                                <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
                                     Category Courses
                                 </p>
-                                <h2 className="mt-1 font-display text-xl font-extrabold text-[#07172D]">
+                                <h2 className="mt-1 font-display text-lg font-extrabold text-[#07172D] sm:text-xl">
                                     {selectedCategory.name}
                                 </h2>
                             </div>
                             <Link
                                 to={`/courses?categoryId=${selectedCategory.id}`}
-                                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1D4ED8] hover:text-[#0B1F3A]"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-violet-700 sm:text-sm"
                             >
                                 Open in Full Catalog <ArrowRight size={15} />
                             </Link>
                         </div>
 
                         {selectedCategoryCourses.length > 0 ? (
-                            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                            <div className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                                 {selectedCategoryCourses.map((course) => (
                                     <CourseCard key={course.id} course={course} />
                                 ))}

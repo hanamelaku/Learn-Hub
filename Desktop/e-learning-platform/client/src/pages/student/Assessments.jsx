@@ -47,7 +47,7 @@ const Assessments = () => {
                 subtitle="Review your quiz attempt scores, pass/fail status, and coding exercise submissions."
             />
 
-            <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
+            <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:space-y-8 sm:px-6 lg:px-8">
                 {error && <ErrorBanner message={error} />}
 
                 {/* Quiz History */}

@@ -71,7 +71,6 @@ const loadGoogleGsiScript = () => {
 };
 
 const GoogleAuthButton = ({
-    mode = "signin",
     onCredential,
     onError,
     disabled = false
@@ -92,7 +91,7 @@ const GoogleAuthButton = ({
     const [checkingConfig, setCheckingConfig] = useState(!clientId);
     const [configNotice, setConfigNotice] = useState("");
 
-    const label = mode === "signup" ? "Sign up with Google" : "Continue with Google";
+    const label = "Continue with Google";
 
     useEffect(() => {
         let mounted = true;
@@ -150,7 +149,7 @@ const GoogleAuthButton = ({
                     theme: "outline",
                     size: "large",
                     shape: "rectangular",
-                    text: mode === "signup" ? "signup_with" : "continue_with",
+                    text: "continue_with",
                     width: clampedWidth,
                     logo_alignment: "center"
                 });
@@ -167,7 +166,7 @@ const GoogleAuthButton = ({
         return () => {
             active = false;
         };
-    }, [clientId, mode]);
+    }, [clientId]);
 
     const handleFallbackClick = () => {
         if (clientId) {

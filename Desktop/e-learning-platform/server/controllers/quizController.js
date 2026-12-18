@@ -329,6 +329,8 @@ const getQuizzesByCourse = async (req, res) => {
 
 // 4. Start a quiz
 const startQuiz = async (req, res) => {
+    let connection;
+
     try {
         const quizId = Number(req.params.quizId);
         const studentId = req.user.id;
@@ -340,7 +342,7 @@ const startQuiz = async (req, res) => {
         }
 
         const [quizzes] = await db.query(
-            `SELECT id, time_limit_minutes
+            `SELECT id, course_id, time_limit_minutes
              FROM quizzes
              WHERE id = ? AND is_published = TRUE`,
             [quizId]
@@ -352,58 +354,58 @@ const startQuiz = async (req, res) => {
             });
         }
 
-        const [enrollments] = await db.query(
+        const quiz = quizzes[0];
+
+        connection = await db.getConnection();
+        await connection.beginTransaction();
+
+        // Serialize concurrent start requests for the same student and enrollment.
+        const [enrollments] = await connection.query(
             `SELECT id
              FROM enrollments
              WHERE student_id = ?
-             AND course_id = (
-                 SELECT course_id FROM quizzes WHERE id = ?
-             )
-             AND status IN ('enrolled', 'completed')`,
-            [studentId, quizId]
+             AND course_id = ?
+             AND status IN ('enrolled', 'completed')
+             FOR UPDATE`,
+            [studentId, quiz.course_id]
         );
 
         if (enrollments.length === 0) {
+            await connection.rollback();
             return res.status(403).json({
                 message: "You must enroll in this course first."
             });
         }
 
-        // Reuse an unfinished attempt if one exists.
-        const [existingAttempts] = await db.query(
-            `SELECT id, started_at
+        // Reuse an active unfinished attempt if one exists.
+        const [existingAttempts] = await connection.query(
+            `SELECT id, started_at,
+                    TIMESTAMPDIFF(SECOND, started_at, NOW()) AS seconds_elapsed
              FROM quiz_attempts
              WHERE quiz_id = ?
              AND student_id = ?
              AND submitted_at IS NULL
              ORDER BY started_at DESC
-             LIMIT 1`,
+             LIMIT 1
+             FOR UPDATE`,
             [quizId, studentId]
         );
 
         if (existingAttempts.length > 0) {
             const attempt = existingAttempts[0];
-            const limitMinutes = quizzes[0].time_limit_minutes;
+            const limitMinutes = quiz.time_limit_minutes;
 
             if (limitMinutes && Number(limitMinutes) > 0) {
-                const [elapsed] = await db.query(
-                    `SELECT TIMESTAMPDIFF(
-                        SECOND, started_at, NOW()
-                     ) AS seconds_elapsed
-                     FROM quiz_attempts
-                     WHERE id = ?`,
-                    [attempt.id]
-                );
-
                 const timeLimitSeconds = Number(limitMinutes) * 60;
 
-                if (elapsed[0].seconds_elapsed >= timeLimitSeconds) {
-                    await db.query(
+                if (Number(attempt.seconds_elapsed) >= timeLimitSeconds) {
+                    await connection.query(
                         `UPDATE quiz_attempts
                          SET submitted_at = NOW()
                          WHERE id = ? AND submitted_at IS NULL`,
                         [attempt.id]
                     );
+                    await connection.commit();
 
                     return res.status(400).json({
                         message: "Your quiz time has expired."
@@ -411,6 +413,7 @@ const startQuiz = async (req, res) => {
                 }
             }
 
+            await connection.commit();
             return res.status(200).json({
                 message: "You already have an active quiz attempt.",
                 attemptId: attempt.id,
@@ -419,7 +422,7 @@ const startQuiz = async (req, res) => {
             });
         }
 
-        const [result] = await db.query(
+        const [result] = await connection.query(
             `INSERT INTO quiz_attempts
              (quiz_id, student_id, started_at)
              VALUES (?, ?, NOW())`,
@@ -431,24 +434,46 @@ const startQuiz = async (req, res) => {
             throw new Error("Failed to generate quiz attempt ID.");
         }
 
-        const [createdAttempt] = await db.query(
+        const [createdAttempt] = await connection.query(
             `SELECT started_at FROM quiz_attempts WHERE id = ?`,
             [attemptId]
         );
 
-        res.status(201).json({
+        await connection.commit();
+
+        return res.status(201).json({
             message: "Quiz started successfully.",
             attemptId,
             startedAt: createdAttempt[0]?.started_at || new Date().toISOString(),
-            timeLimitMinutes: quizzes[0].time_limit_minutes
+            timeLimitMinutes: quiz.time_limit_minutes
         });
 
     } catch (error) {
-        console.error("Start quiz error:", error);
-        res.status(500).json({
+        if (connection) {
+            try {
+                await connection.rollback();
+            } catch (rollbackErr) {
+                console.error("Start quiz rollback error:", rollbackErr);
+            }
+        }
+
+        if (error.code === "ER_NO_DEFAULT_FOR_FIELD") {
+            console.error(
+                "Start quiz schema error: quiz_attempts.id is missing AUTO_INCREMENT in the database.",
+                error.message
+            );
+        } else {
+            console.error("Start quiz error:", error);
+        }
+
+        return res.status(500).json({
             message: "Server error.",
             error: error.message
         });
+    } finally {
+        if (connection) {
+            connection.release();
+        }
     }
 };
 
@@ -456,8 +481,14 @@ const startQuiz = async (req, res) => {
 // 5. Get a quiz and its questions
 const getQuiz = async (req, res) => {
     try {
-        const { quizId } = req.params;
+        const quizId = Number(req.params.quizId);
         const studentId = req.user.id;
+
+        if (!Number.isInteger(quizId) || quizId <= 0) {
+            return res.status(400).json({
+                message: "Invalid quiz ID."
+            });
+        }
 
         const [quizzes] = await db.query(
             `SELECT id, course_id, title, description,

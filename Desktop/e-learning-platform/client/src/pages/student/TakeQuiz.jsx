@@ -52,6 +52,7 @@ const TakeQuiz = () => {
     }, [quizId]);
 
     const handleStartQuiz = async () => {
+        if (starting || started) return;
         try {
             setStarting(true);
             setError("");

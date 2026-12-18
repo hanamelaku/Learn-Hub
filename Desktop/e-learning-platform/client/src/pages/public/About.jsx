@@ -7,17 +7,17 @@ const About = () => {
         {
             icon: Clock,
             title: "Learn at Your Pace",
-            description: "Study organized modules and lessons whenever your schedule allows."
+            description: "Study lessons whenever your schedule allows."
         },
         {
             icon: Code2,
             title: "Practice with Real Code",
-            description: "Write and run HTML, CSS, and JavaScript directly inside your browser."
+            description: "Write code, run it, and see your results."
         },
         {
             icon: TrendingUp,
             title: "Track Your Progress",
-            description: "Complete lessons, exercises, and quizzes to earn verified certificates."
+            description: "Finish lessons, exercises, and quizzes to earn certificates."
         }
     ];
 
@@ -25,7 +25,7 @@ const About = () => {
         <div className="min-h-[80vh] bg-[#F8FAFC] pb-14">
             <PageHeader
                 title="About LearnHub"
-                subtitle="A practical learning platform designed to help people build real-world technology skills."
+                subtitle="Learn coding and technology skills step by step."
                 breadcrumbs={[{ label: "Home", to: "/" }, { label: "About" }]}
             />
 
@@ -65,7 +65,7 @@ const About = () => {
                             </h2>
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                            Make practical technology education accessible through structured lessons and hands-on learning.
+                            Make coding and technology easy to learn with clear lessons and hands-on practice.
                         </p>
                     </div>
 
@@ -79,7 +79,7 @@ const About = () => {
                             </h2>
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                            Help learners build the skills and confidence to create meaningful technology solutions.
+                            Help learners build confidence and real skills for the future.
                         </p>
                     </div>
                 </section>
@@ -88,10 +88,10 @@ const About = () => {
                 <section className="lh-hero-surface flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/10 p-7 text-white shadow-lg sm:flex-row sm:items-center sm:px-9">
                     <div>
                         <h2 className="font-display text-xl font-extrabold text-white sm:text-2xl">
-                            Start building your future with LearnHub.
+                            Start learning with LearnHub.
                         </h2>
                         <p className="mt-1 text-sm text-slate-300">
-                            Browse interactive courses across web development, programming, databases, AI, and security.
+                            Explore beginner-friendly courses in coding, databases, AI, and more.
                         </p>
                     </div>
                     <Link

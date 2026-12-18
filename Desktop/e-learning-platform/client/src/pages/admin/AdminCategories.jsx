@@ -114,9 +114,9 @@ const AdminCategories = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Content Taxonomy"
+                eyebrow="Categories"
                 title="Course Categories"
-                subtitle="Organize courses into clear learning subjects and programming topics."
+                subtitle="Group courses by subject and topic."
                 actions={
                     <Button
                         onClick={() => {

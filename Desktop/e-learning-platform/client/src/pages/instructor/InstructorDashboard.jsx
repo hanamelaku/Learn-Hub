@@ -49,7 +49,7 @@ const InstructorDashboard = () => {
             <PageHeader
                 eyebrow="Instructor Studio"
                 title={`Welcome, ${user?.name?.split(" ")[0] || "Instructor"}`}
-                subtitle="Manage your courses, build structured curricula, evaluate exercises, and monitor student performance."
+                subtitle="Create courses, manage lessons, and track student progress."
                 actions={
                     <Link
                         to="/instructor/courses/new"
@@ -111,7 +111,7 @@ const InstructorDashboard = () => {
                         <div className="mb-4 flex items-center justify-between">
                             <div>
                                 <h2 className="text-base font-bold text-slate-900">Your Courses</h2>
-                                <p className="text-xs text-slate-500">Curriculum and enrollment summary</p>
+                                <p className="text-xs text-slate-500">Your course summary</p>
                             </div>
                             <Link to="/instructor/courses" className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1F3A] hover:text-[#1D4ED8]">
                                 Manage All <ArrowRight size={14} />

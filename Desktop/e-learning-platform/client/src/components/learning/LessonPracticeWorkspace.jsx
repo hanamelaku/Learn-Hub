@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Code2, ExternalLink } from "lucide-react";
 import CodeEditor from "../editor/CodeEditor";
@@ -34,8 +34,25 @@ const LessonPracticeWorkspace = ({
     const [editorStarter, setEditorStarter] = useState("");
     const [submissions, setSubmissions] = useState([]);
     const [result, setResult] = useState(null);
+    const [celebrationId, setCelebrationId] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+
+    const handleCelebrationComplete = useCallback(() => {
+        setCelebrationId(null);
+    }, []);
+
+    const activeExerciseIndex = activeExercise
+        ? exercises.findIndex((ex) => Number(ex.id) === Number(activeExercise.id))
+        : -1;
+    const nextExercise =
+        exercises.length > 1 && activeExerciseIndex >= 0
+            ? exercises.find(
+                  (ex, idx) => idx > activeExerciseIndex && !ex.isCompleted
+              ) ||
+              exercises.find((ex) => Number(ex.id) !== Number(activeExercise?.id) && !ex.isCompleted) ||
+              exercises[(activeExerciseIndex + 1) % exercises.length]
+            : null;
 
     const loadSubmissions = async (exerciseId) => {
         if (!exerciseId) {
@@ -68,6 +85,7 @@ const LessonPracticeWorkspace = ({
             setSubmitting(true);
             setError("");
             setResult(null);
+            setCelebrationId(null);
 
             const response = await exerciseService.submitExercise(
                 activeExercise.id,
@@ -76,6 +94,11 @@ const LessonPracticeWorkspace = ({
             );
 
             setResult(response);
+            if (response.isCorrect) {
+                setCelebrationId(response.submissionId || Date.now());
+            } else {
+                setCelebrationId(null);
+            }
             await loadSubmissions(activeExercise.id);
 
             if (response.isCorrect) {
@@ -121,8 +144,8 @@ const LessonPracticeWorkspace = ({
                         </p>
                         <h2 className="text-lg font-extrabold text-slate-900">
                             {hasExercises
-                                ? "Hands-On Lesson Exercises & Live Sandbox"
-                                : "Interactive Code Practice Editor"}
+                                ? "Lesson Exercises & Code Sandbox"
+                                : "Code Practice Editor"}
                         </h2>
                     </div>
                 </div>
@@ -162,6 +185,7 @@ const LessonPracticeWorkspace = ({
                                 key={ex.id}
                                 type="button"
                                 onClick={() => {
+                                    setCelebrationId(null);
                                     onChangeMode?.("exercise");
                                     onSelectExerciseId?.(ex.id);
                                 }}
@@ -184,7 +208,10 @@ const LessonPracticeWorkspace = ({
 
                     <button
                         type="button"
-                        onClick={() => onChangeMode?.("sandbox")}
+                        onClick={() => {
+                            setCelebrationId(null);
+                            onChangeMode?.("sandbox");
+                        }}
                         className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition ${
                             isSandboxTab
                                 ? "border-[#FACC15] bg-[#FACC15] text-[#07172D]"
@@ -264,6 +291,17 @@ const LessonPracticeWorkspace = ({
                         result={result}
                         submissions={submissions}
                         onLoadSubmission={(submitted) => setEditorStarter(submitted)}
+                        celebrationId={celebrationId}
+                        onCelebrationComplete={handleCelebrationComplete}
+                        nextExercise={nextExercise}
+                        onSelectNextExercise={(ex) => {
+                            setCelebrationId(null);
+                            onChangeMode?.("exercise");
+                            onSelectExerciseId?.(ex.id);
+                        }}
+                        onReturnAction={isExpanded ? onToggleExpand : undefined}
+                        courseReturnTo={!isExpanded && courseId ? `/courses/${courseId}` : undefined}
+                        courseReturnLabel={isExpanded ? "Back to Lesson" : "Return to Course"}
                     />
                 </>
             ) : (

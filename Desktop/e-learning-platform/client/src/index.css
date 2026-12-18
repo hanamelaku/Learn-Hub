@@ -68,3 +68,47 @@ button {
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+@keyframes lh-confetti-fall {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--confetti-drift, 24px), 108vh, 0) rotate(var(--confetti-rot, 540deg));
+        opacity: 0;
+    }
+}
+
+@keyframes lh-celebration-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.lh-confetti-piece {
+    position: fixed;
+    top: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: lh-confetti-fall var(--confetti-duration, 2.6s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--confetti-delay, 0s) forwards;
+}
+
+.lh-celebration-pop {
+    animation: lh-celebration-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lh-confetti-piece,
+    .lh-celebration-pop {
+        animation: none !important;
+    }
+}

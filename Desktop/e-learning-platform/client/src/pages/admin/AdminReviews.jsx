@@ -48,9 +48,9 @@ const AdminReviews = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Content Moderation"
+                eyebrow="Reviews"
                 title="Course Reviews"
-                subtitle="Inspect student ratings and remove inappropriate or spam course reviews."
+                subtitle="Review student ratings and remove spam."
                 actions={
                     <Button variant="outline" onClick={loadReviews} disabled={loading}>
                         <RefreshCw size={15} className={loading ? "animate-spin" : ""} /> Refresh

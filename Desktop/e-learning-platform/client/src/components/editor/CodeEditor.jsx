@@ -509,7 +509,7 @@ ${code.javascript}
                     <div>
                         <h3 className="text-sm font-bold text-white">{title}</h3>
                         <p className="text-xs text-slate-300">
-                            Write HTML, CSS &amp; JavaScript and run safely in the browser sandbox.
+                            Write code, run it, and see your results.
                         </p>
                     </div>
                 </div>

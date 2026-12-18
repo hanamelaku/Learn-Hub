@@ -63,9 +63,9 @@ const Certificates = () => {
     return (
         <div className="min-h-screen bg-[#F8FAFC] pb-14">
             <PageHeader
-                eyebrow="Achievements & Credentials"
+                eyebrow="Achievements"
                 title="My Certificates"
-                subtitle="Certificates are generated automatically as official A4 PDF documents as soon as you complete all requirements of a course."
+                subtitle="Download your PDF certificates when you finish a course."
             />
 
             <div className="mx-auto max-w-6xl space-y-5 px-3.5 sm:space-y-6 sm:px-6 lg:px-8">
@@ -75,7 +75,7 @@ const Certificates = () => {
                     <EmptyState
                         icon={Award}
                         title="No certificates earned yet"
-                        description="Complete all lessons, practical coding exercises, and required quizzes in an enrolled course and your official PDF certificate will appear here automatically."
+                        description="Complete all lessons, exercises, and quizzes in a course to earn your certificate."
                         action={
                             <Link
                                 to="/student/my-courses"

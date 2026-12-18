@@ -42,9 +42,9 @@ const Assessments = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Assessment History"
-                title="Quizzes & Exercise Submissions"
-                subtitle="Review your quiz attempt scores, pass/fail status, and coding exercise submissions."
+                eyebrow="Your Progress"
+                title="Quizzes & Exercises"
+                subtitle="Review your completed activities."
             />
 
             <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:space-y-8 sm:px-6 lg:px-8">
@@ -60,7 +60,7 @@ const Assessments = () => {
                             <h2 className="text-lg font-bold text-slate-900">
                                 Quiz Attempts ({quizAttempts.length})
                             </h2>
-                            <p className="text-xs text-slate-500">Your assessment scores and completion dates</p>
+                            <p className="text-xs text-slate-500">Your quiz scores and completion dates</p>
                         </div>
                     </div>
 
@@ -130,7 +130,7 @@ const Assessments = () => {
                             <h2 className="text-lg font-bold text-slate-900">
                                 Exercise Submissions ({submissions.length})
                             </h2>
-                            <p className="text-xs text-slate-500">Automatic checking history for coding challenges</p>
+                            <p className="text-xs text-slate-500">Your coding exercise check history</p>
                         </div>
                     </div>
 

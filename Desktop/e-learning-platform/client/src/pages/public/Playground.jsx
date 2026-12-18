@@ -6,13 +6,13 @@ const Playground = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Interactive Sandbox"
-                title="LearnHub Code Playground"
-                subtitle="Write and execute HTML, CSS, and JavaScript safely in your browser with live output and console logs."
+                eyebrow="Practice Lab"
+                title="Code Playground"
+                subtitle="Write code, run it, and see your results."
                 breadcrumbs={[{ label: "Home", to: "/" }, { label: "Code Playground" }]}
                 actions={
                     <Badge variant="success" className="px-3 py-1.5">
-                        <ShieldCheck size={14} /> Sandboxed Iframe Execution
+                        <ShieldCheck size={14} /> Safe Browser Sandbox
                     </Badge>
                 }
             />

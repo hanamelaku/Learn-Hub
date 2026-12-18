@@ -64,15 +64,15 @@ const MyCourses = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Course Library"
-                title="My Enrolled Courses"
-                subtitle="Track completion progress and resume directly from your last accessed lesson."
+                eyebrow="My Library"
+                title="My Courses"
+                subtitle="Continue learning your courses."
                 actions={
                     <Link
                         to="/courses"
                         className="inline-flex items-center gap-2 rounded-lg bg-[#FACC15] px-4 py-2.5 text-sm font-bold text-[#07172D] hover:bg-[#FDE047]"
                     >
-                        Explore More Courses
+                        Explore Courses
                         <ArrowRight size={15} />
                     </Link>
                 }

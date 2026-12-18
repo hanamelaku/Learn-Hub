@@ -69,7 +69,7 @@ const StudentDashboard = () => {
             <PageHeader
                 eyebrow="Student Dashboard"
                 title={`Welcome back, ${user?.name?.split(" ")[0] || "Student"}`}
-                subtitle="Pick up where you left off, track your course completion, and review assessment results."
+                subtitle="Track your learning progress and continue your courses."
                 actions={
                     <>
                         {lastVisitedLesson && (
@@ -137,7 +137,7 @@ const StudentDashboard = () => {
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-lg font-bold text-slate-900">Continue Learning</h2>
-                            <p className="text-xs text-slate-500">Your active courses and lesson progress</p>
+                            <p className="text-xs text-slate-500">Pick up where you left off</p>
                         </div>
                         <div className="flex items-center gap-2.5">
                             <Link
@@ -220,8 +220,8 @@ const StudentDashboard = () => {
                     ) : !error ? (
                         <EmptyState
                             icon={BookOpen}
-                            title="You haven't enrolled in any courses yet"
-                            description="Explore the catalog to find a programming course and begin practicing."
+                            title="No courses joined yet"
+                            description="Explore courses and start learning."
                             action={
                                 <Link
                                     to="/courses"
@@ -242,8 +242,8 @@ const StudentDashboard = () => {
                     <ExpandablePanel
                         isExpanded={expandedCard === "lessons"}
                         onToggle={() => setExpandedCard((prev) => (prev === "lessons" ? null : "lessons"))}
-                        title="Recently Accessed Lessons"
-                        subtitle="Jump right back into your recent reading"
+                        title="Recent Lessons"
+                        subtitle="Pick up where you left off"
                         bodyClassName="p-5"
                         showExpandLabel={true}
                     >
@@ -289,8 +289,8 @@ const StudentDashboard = () => {
                     <ExpandablePanel
                         isExpanded={expandedCard === "assessments"}
                         onToggle={() => setExpandedCard((prev) => (prev === "assessments" ? null : "assessments"))}
-                        title="Recent Assessments"
-                        subtitle="Latest quiz results and exercise checks"
+                        title="Recent Quizzes & Exercises"
+                        subtitle="Your latest scores and exercise checks"
                         bodyClassName="p-5"
                         showExpandLabel={true}
                         headerActions={

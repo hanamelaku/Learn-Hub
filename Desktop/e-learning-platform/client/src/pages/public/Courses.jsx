@@ -114,7 +114,7 @@ const Courses = () => {
         <div className="min-h-screen bg-slate-50">
             <PageHeader
                 title="Explore Courses"
-                subtitle="Discover practical courses and develop your technology skills."
+                subtitle="Explore courses and start learning."
                 breadcrumbs={[{ label: "Home", to: "/" }, { label: "Explore Courses" }]}
             />
 
@@ -258,7 +258,7 @@ const Courses = () => {
                     <EmptyState
                         icon={BookOpen}
                         title="No matching courses found"
-                        description="Try clearing your filters or searching for a different programming topic."
+                        description="Try another search or clear your filters."
                         action={
                             hasFilters ? (
                                 <Button onClick={clearFilters}>Clear Filters</Button>

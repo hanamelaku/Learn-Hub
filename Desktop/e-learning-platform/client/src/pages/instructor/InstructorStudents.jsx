@@ -35,9 +35,9 @@ const InstructorStudents = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Student Progress"
-                title="Enrollments & Submissions"
-                subtitle="Monitor enrolled students, lesson completion percentages, and coding exercise submissions."
+                eyebrow="Students"
+                title="Students & Progress"
+                subtitle="Track student progress and coding answers."
                 actions={
                     <Select
                         aria-label="Filter by course"

@@ -189,7 +189,7 @@ const InstructorQuizzes = () => {
             <PageHeader
                 eyebrow="Assessment Tools"
                 title="Quiz Manager"
-                subtitle="Create course quizzes, author multiple-choice, true/false, and short-answer questions, and inspect student attempts."
+                subtitle="Create quizzes, add questions, and review student results."
                 actions={
                     viewMode === "list" ? (
                         <Button onClick={() => { setViewMode("create"); setError(""); }}>

@@ -229,7 +229,7 @@ const InstructorExerciseForm = () => {
             <PageHeader
                 eyebrow="Interactive Practice"
                 title="Exercise Manager"
-                subtitle="Create practical coding exercises with automatic test cases and review student code submissions."
+                subtitle="Create coding exercises and check student answers."
                 actions={
                     activeView === "manage" ? (
                         <Button onClick={() => { resetForm(); setActiveView("create"); }}>

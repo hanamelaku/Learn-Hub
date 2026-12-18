@@ -126,22 +126,22 @@ const Login = () => {
                             Continue Your <span className="text-[#FACC15]">Learning.</span>
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                            Resume your enrolled courses, practice HTML, CSS &amp; JavaScript in the live editor, and earn verifiable PDF certificates.
+                            Continue your courses, practice code in the live editor, and earn certificates.
                         </p>
                     </div>
 
                     <div className="mt-8 space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-300">
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Sign in with Google or your LearnHub account
+                            Sign in with Google or email
                         </p>
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Continue right from your last visited lesson
+                            Pick up right where you left off
                         </p>
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Dedicated student, instructor &amp; admin portals
+                            Student, instructor, and admin access
                         </p>
                     </div>
                 </div>

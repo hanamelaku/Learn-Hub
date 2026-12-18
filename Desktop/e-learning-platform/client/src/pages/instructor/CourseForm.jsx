@@ -122,7 +122,7 @@ const CourseForm = () => {
             <PageHeader
                 eyebrow="Course Authoring"
                 title={editing ? "Edit Course" : "Create a New Course"}
-                subtitle="Configure course details, learning objectives, and publication status."
+                subtitle="Set your course details, goals, and status."
                 breadcrumbs={[
                     { label: "My Courses", to: "/instructor/courses" },
                     { label: editing ? "Edit Course" : "Create Course" }

@@ -71,9 +71,9 @@ const AdminCourses = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Course Oversight"
+                eyebrow="Courses"
                 title="Manage All Courses"
-                subtitle="Inspect published and draft courses across all instructors, toggle publication, or remove courses."
+                subtitle="Review, publish, or remove instructor courses."
             />
 
             <div className="mx-auto max-w-7xl space-y-5 px-3.5 sm:px-6 lg:px-8">

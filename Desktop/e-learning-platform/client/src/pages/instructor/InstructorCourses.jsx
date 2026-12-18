@@ -92,7 +92,7 @@ const InstructorCourses = () => {
             <PageHeader
                 eyebrow="Instructor Studio"
                 title="My Courses"
-                subtitle="Create, edit, organize curricula, and control course publication."
+                subtitle="Create, edit, and publish your courses."
                 actions={
                     <Link
                         to="/instructor/courses/new"

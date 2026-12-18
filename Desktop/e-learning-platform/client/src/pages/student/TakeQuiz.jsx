@@ -305,9 +305,9 @@ const TakeQuiz = () => {
                         <div className="mt-6 space-y-2 text-sm text-slate-600">
                             <h2 className="font-bold text-slate-900">Instructions</h2>
                             <ul className="list-disc space-y-1 pl-5 text-xs leading-5">
-                                <li>You can navigate freely between questions using Previous, Next, or the question navigator.</li>
-                                <li>If a time limit is configured, your attempt will be submitted automatically when time expires.</li>
-                                <li>You will receive your score and answer breakdown immediately after submission.</li>
+                                <li>Move between questions anytime using Previous, Next, or the question list.</li>
+                                <li>Timed quizzes submit automatically when time runs out.</li>
+                                <li>You will see your score and answers right after submitting.</li>
                             </ul>
                         </div>
 

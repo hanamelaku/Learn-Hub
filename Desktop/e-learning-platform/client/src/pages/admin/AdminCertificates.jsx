@@ -58,9 +58,9 @@ const AdminCertificates = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Credential Registry"
+                eyebrow="Certificates"
                 title="Certificate Records"
-                subtitle="Audit issued completion certificates and revoke or reinstate credential validity."
+                subtitle="View, revoke, or restore issued certificates."
                 actions={
                     <Button variant="outline" onClick={loadCertificates} disabled={loading}>
                         <RefreshCw size={15} className={loading ? "animate-spin" : ""} /> Refresh

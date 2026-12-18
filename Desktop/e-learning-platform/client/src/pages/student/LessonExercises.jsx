@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import {
     ArrowLeft,
@@ -27,6 +27,21 @@ const LessonExercises = () => {
     const [workspaceExpanded, setWorkspaceExpanded] = useState(false);
     const [error, setError] = useState("");
     const [result, setResult] = useState(null);
+    const [celebrationId, setCelebrationId] = useState(null);
+
+    const handleCelebrationComplete = useCallback(() => {
+        setCelebrationId(null);
+    }, []);
+
+    const selectedIndex = selectedExercise
+        ? exercises.findIndex((ex) => Number(ex.id) === Number(selectedExercise.id))
+        : -1;
+    const nextExercise =
+        exercises.length > 1 && selectedIndex >= 0
+            ? exercises.find((ex, idx) => idx > selectedIndex && !ex.isCompleted) ||
+              exercises.find((ex) => Number(ex.id) !== Number(selectedExercise?.id) && !ex.isCompleted) ||
+              exercises[(selectedIndex + 1) % exercises.length]
+            : null;
 
     const loadSubmissions = async (exerciseId) => {
         try {
@@ -78,6 +93,7 @@ const LessonExercises = () => {
             setSubmitting(true);
             setError("");
             setResult(null);
+            setCelebrationId(null);
 
             const response = await exerciseService.submitExercise(
                 selectedExercise.id,
@@ -86,6 +102,11 @@ const LessonExercises = () => {
             );
 
             setResult(response);
+            if (response.isCorrect) {
+                setCelebrationId(response.submissionId || Date.now());
+            } else {
+                setCelebrationId(null);
+            }
             await loadSubmissions(selectedExercise.id);
 
             if (response.isCorrect) {
@@ -115,6 +136,7 @@ const LessonExercises = () => {
         setSelectedExercise(exercise);
         setEditorStarter(exercise.starter_code || "");
         setResult(null);
+        setCelebrationId(null);
         setError("");
         await loadSubmissions(exercise.id);
     };
@@ -131,9 +153,9 @@ const LessonExercises = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Practical Coding"
+                eyebrow="Practice"
                 title="Lesson Exercises"
-                subtitle="Write and run your code in the sandbox, then submit for automatic test verification."
+                subtitle="Submit your code and check your results."
                 breadcrumbs={[
                     { label: "My Courses", to: "/student/my-courses" },
                     ...(courseId ? [{ label: "Lesson", to: `/student/courses/${courseId}/learn?lessonId=${lessonId}` }] : []),
@@ -159,8 +181,8 @@ const LessonExercises = () => {
                 {exercises.length === 0 ? (
                     <EmptyState
                         icon={ClipboardList}
-                        title="No exercises attached to this lesson"
-                        description="Your instructor hasn't added practical coding exercises to this lesson yet."
+                        title="No exercises in this lesson yet"
+                        description="Practice exercises will appear here when added by your instructor."
                     />
                 ) : (
                     <div className={`grid gap-6 ${workspaceExpanded ? "grid-cols-1" : "lg:grid-cols-[260px_1fr]"}`}>
@@ -274,6 +296,16 @@ const LessonExercises = () => {
                                 result={result}
                                 submissions={submissions}
                                 onLoadSubmission={(submitted) => setEditorStarter(submitted)}
+                                celebrationId={celebrationId}
+                                onCelebrationComplete={handleCelebrationComplete}
+                                nextExercise={nextExercise}
+                                onSelectNextExercise={selectExercise}
+                                courseReturnTo={
+                                    courseId
+                                        ? `/student/courses/${courseId}/learn?lessonId=${lessonId}`
+                                        : "/student/my-courses"
+                                }
+                                courseReturnLabel="Return to Course"
                             />
                         </main>
                     </div>

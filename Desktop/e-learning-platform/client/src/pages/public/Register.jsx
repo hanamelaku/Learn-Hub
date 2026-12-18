@@ -146,22 +146,22 @@ const Register = () => {
                             Build Your <span className="text-[#FACC15]">Future.</span>
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                            Create a student account with Google or your email to enroll in courses, practice live code, and earn PDF certificates.
+                            Create a student account to join courses, practice code, and earn certificates.
                         </p>
                     </div>
 
                     <div className="mt-8 space-y-2.5 border-t border-white/10 pt-5 text-xs text-slate-300">
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Quick sign-up with Google (student role)
+                            Fast sign-up with Google
                         </p>
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Integrated HTML, CSS &amp; JavaScript sandbox
+                            Built-in HTML, CSS &amp; JS code editor
                         </p>
                         <p className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="shrink-0 text-[#FACC15]" />
-                            Automatic A4 PDF certificates with QR validation
+                            Downloadable PDF certificates
                         </p>
                     </div>
                 </div>

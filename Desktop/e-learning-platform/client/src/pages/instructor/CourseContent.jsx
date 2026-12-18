@@ -264,7 +264,7 @@ const CourseContent = () => {
             <PageHeader
                 eyebrow="Curriculum Builder"
                 title={course?.title || "Course Curriculum"}
-                subtitle="Structure modules, author lessons with markdown and code blocks, reorder items, and attach exercises."
+                subtitle="Add modules, write lessons, and organize your course."
                 breadcrumbs={[
                     { label: "My Courses", to: "/instructor/courses" },
                     { label: "Curriculum" }

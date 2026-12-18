@@ -279,8 +279,8 @@ const CourseDetails = () => {
                                 <h2 className="text-base font-bold text-slate-900 sm:text-lg">
                                     Course Overview &amp; Prerequisites
                                 </h2>
-                                <p className="mt-0.5 text-xs text-slate-500">
-                                    {showOverview ? "Tap to collapse details" : "Tap to read full description and requirements"}
+                                    <p className="mt-0.5 text-xs text-slate-500">
+                                    {showOverview ? "Tap to hide details" : "Tap to read course details"}
                                 </p>
                             </div>
                             <ChevronDown
@@ -308,8 +308,8 @@ const CourseDetails = () => {
                                     <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                                         {course.prerequisites ||
                                             ((course.difficulty || "beginner") === "beginner"
-                                                ? "No prior programming experience required. Practice directly inside the browser."
-                                                : `Recommended for learners at the ${course.difficulty} level with basic familiarity in programming concepts.`)}
+                                                ? "No coding experience needed. You can practice right in your browser."
+                                                : `Best for learners with basic ${course.difficulty} skills.`)}
                                     </p>
                                 </div>
                             </div>
@@ -451,14 +451,14 @@ const CourseDetails = () => {
                                     onClick={handleEnroll}
                                     className="min-h-[44px] w-full"
                                 >
-                                    {isAuthenticated ? "Enroll in This Course" : "Log In to Enroll"}
+                                    {isAuthenticated ? "Join Course" : "Log In to Join"}
                                 </Button>
                             )}
 
                             <p className="mt-2.5 text-center text-xs text-slate-500">
                                 {isAuthenticated && user?.role !== "student"
-                                    ? "Switch to a student account to enroll."
-                                    : "Full access to lessons, exercises, quizzes, and certificate."}
+                                    ? "Use a student account to join this course."
+                                    : "Includes lessons, coding exercises, quizzes, and a certificate."}
                             </p>
 
                             <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs text-slate-600 sm:mt-5 sm:grid-cols-1 sm:gap-3 sm:pt-5 sm:text-sm">

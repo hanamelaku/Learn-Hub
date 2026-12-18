@@ -164,9 +164,9 @@ const Profile = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="Account Settings"
+                eyebrow="Account"
                 title="My Profile"
-                subtitle="Manage your personal information, password security, and learning overview."
+                subtitle="Update your profile, password, and view your progress."
             />
 
             <div className="mx-auto max-w-6xl space-y-5 px-3.5 sm:space-y-6 sm:px-6 lg:px-8">

@@ -80,7 +80,7 @@ const VerifyCertificate = () => {
         <div className="min-h-[80vh] bg-[#F8FAFC] pb-16">
             <PageHeader
                 title="Verify a Certificate"
-                subtitle="Check the authenticity of a LearnHub completion certificate."
+                subtitle="Check if a LearnHub certificate is valid."
                 breadcrumbs={[{ label: "Home", to: "/" }, { label: "Verify Certificate" }]}
             />
 
@@ -108,7 +108,7 @@ const VerifyCertificate = () => {
                             </Button>
                         </div>
                         <p className="mt-2.5 text-xs text-slate-500">
-                            Enter the exact certificate code printed on the PDF document (e.g. LH-XXXXXXXXXXXX).
+                            Enter the code printed on the certificate (for example, LH-XXXXXXXXXXXX).
                         </p>
                     </form>
                 </div>
@@ -136,10 +136,10 @@ const VerifyCertificate = () => {
                                 <ShieldCheck size={24} className="shrink-0 text-emerald-600" />
                                 <div>
                                     <h2 className="font-bold text-emerald-900">
-                                        Status: Valid LearnHub Certificate
+                                        Status: Valid Certificate
                                     </h2>
                                     <p className="text-xs text-emerald-800">
-                                        This credential is verified and active in the LearnHub certification registry.
+                                        This certificate is verified and active.
                                     </p>
                                 </div>
                             </div>
@@ -151,7 +151,7 @@ const VerifyCertificate = () => {
                                         Status: Revoked Certificate
                                     </h2>
                                     <p className="text-xs text-rose-800">
-                                        This certificate has been revoked by an administrator and is no longer valid.
+                                        This certificate is no longer valid.
                                     </p>
                                 </div>
                             </div>

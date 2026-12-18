@@ -48,7 +48,7 @@ const AdminDashboard = () => {
             <PageHeader
                 eyebrow="Administration"
                 title="Platform Overview"
-                subtitle="Live operational metrics across users, courses, enrollments, assessments, and certificates."
+                subtitle="Monitor users, courses, progress, quizzes, and certificates."
                 actions={
                     <Button variant="outline" onClick={loadDashboard} disabled={loading}>
                         <RefreshCw size={15} className={loading ? "animate-spin" : ""} />

@@ -12,7 +12,7 @@ const Footer = () => {
                         <BrandMark subtitle="Learn Anytime, Anywhere" tone="dark" />
                     </Link>
                     <p className="mt-4 text-sm leading-6 text-slate-400">
-                        An interactive programming learning platform where students study structured lessons, practice live code in the browser, pass quizzes, and earn downloadable PDF certificates.
+                        Learn coding step by step, practice in your browser, and earn certificates.
                     </p>
                 </div>
 

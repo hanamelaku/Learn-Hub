@@ -123,9 +123,9 @@ const AdminUsers = () => {
     return (
         <div className="min-h-screen bg-slate-50 pb-14">
             <PageHeader
-                eyebrow="User Governance"
-                title="Manage Users & Roles"
-                subtitle="Search accounts by name or email, filter by role, create instructor accounts, and manage access permissions."
+                eyebrow="Users"
+                title="Manage Users"
+                subtitle="Search accounts, filter by role, and create users."
                 actions={
                     <Button onClick={() => setShowForm(!showForm)}>
                         {showForm ? <X size={16} /> : <UserPlus size={16} />}

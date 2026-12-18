@@ -1,16 +1,44 @@
 import { CheckCircle2, CircleX, History, RotateCcw } from "lucide-react";
 import { Badge, Button } from "../ui";
+import { ConfettiOverlay, ExerciseCelebrationBanner } from "./ExerciseCelebration";
 
 const ExerciseEvaluationPanel = ({
     result,
     submissions = [],
-    onLoadSubmission
+    onLoadSubmission,
+    celebrationId = null,
+    onCelebrationComplete,
+    nextExercise = null,
+    onSelectNextExercise,
+    courseReturnTo,
+    courseReturnLabel = "Return to Course",
+    onReturnAction
 }) => {
+    const isPassingResult = Boolean(result?.isCorrect);
+
     return (
         <div className="space-y-4">
+            <ConfettiOverlay
+                burstId={isPassingResult ? celebrationId : null}
+                onComplete={onCelebrationComplete}
+            />
+
+            {result && isPassingResult && (
+                <ExerciseCelebrationBanner
+                    passedCount={result.passedCount ?? 0}
+                    totalTests={result.totalTests ?? 0}
+                    courseCompleted={Boolean(result.courseCompleted)}
+                    nextExercise={nextExercise}
+                    onSelectNextExercise={onSelectNextExercise}
+                    courseReturnTo={courseReturnTo}
+                    courseReturnLabel={courseReturnLabel}
+                    onReturnAction={onReturnAction}
+                />
+            )}
+
             {result && (
                 <section
-                    className={`rounded-xl border p-5 ${
+                    className={`rounded-xl border p-4 sm:p-5 ${
                         result.isCorrect
                             ? "border-emerald-200 bg-emerald-50"
                             : "border-amber-200 bg-amber-50"
@@ -27,7 +55,7 @@ const ExerciseEvaluationPanel = ({
                                 <h3 className="font-bold text-slate-900">
                                     {result.isCorrect
                                         ? "All checks passed!"
-                                        : "Some checks did not pass"}
+                                        : "Good try! Keep practicing."}
                                 </h3>
                                 {result.sandboxExecuted ? (
                                     <Badge variant="success">Sandbox Executed</Badge>
@@ -35,6 +63,11 @@ const ExerciseEvaluationPanel = ({
                                     <Badge variant="neutral">Static Source Check</Badge>
                                 )}
                             </div>
+                            {!result.isCorrect && (
+                                <p className="mt-1 text-xs font-medium text-amber-900">
+                                    Review the failed checks below, update your code, and submit again.
+                                </p>
+                            )}
                             <p className="mt-1 text-sm text-slate-700">{result.feedback}</p>
                             <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-700">
                                 Result: {result.passedCount} / {result.totalTests} checks passed

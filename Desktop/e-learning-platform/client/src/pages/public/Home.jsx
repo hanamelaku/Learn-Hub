@@ -78,36 +78,36 @@ const Home = () => {
         {
             icon: Layers3,
             title: "Structured Learning",
-            description: "Courses organized into modules and clear step-by-step programming lessons."
+            description: "Clear modules and step-by-step programming lessons."
         },
         {
             icon: Code2,
             title: "Interactive Coding Practice",
-            description: "Write and run HTML, CSS, and JavaScript safely inside the browser sandbox."
+            description: "Write code, run it, and see your results."
         },
         {
             icon: ClipboardCheck,
-            title: "Quizzes & Assessments",
-            description: "Practice with automatic exercise checking and instant quiz grading."
+            title: "Quizzes & Exercises",
+            description: "Check your answers and get instant quiz feedback."
         },
         {
             icon: TrendingUp,
             title: "Progress Tracking",
-            description: "Monitor lesson completion and resume directly from your last visited lesson."
+            description: "Pick up right where you left off."
         },
         {
             icon: Award,
             title: "Completion Certificates",
-            description: "Receive downloadable A4 PDF certificates with public QR verification."
+            description: "Download PDF certificates when you finish a course."
         }
     ];
 
     const steps = [
-        { num: "1", title: "Explore courses", text: "Search topics and compare course curricula." },
-        { num: "2", title: "Enroll in a course", text: "Join with one click from your student account." },
-        { num: "3", title: "Learn through lessons", text: "Study clear explanations and code examples." },
-        { num: "4", title: "Practice and complete assessments", text: "Solve coding challenges and pass quizzes." },
-        { num: "5", title: "Earn a certificate", text: "Download your verified LearnHub PDF credential." }
+        { num: "1", title: "Explore courses", text: "Find a topic you want to learn." },
+        { num: "2", title: "Join a course", text: "Start learning with one click." },
+        { num: "3", title: "Read the lessons", text: "Follow clear examples and explanations." },
+        { num: "4", title: "Practice & test", text: "Solve coding exercises and pass quizzes." },
+        { num: "5", title: "Earn a certificate", text: "Download your certificate when finished." }
     ];
 
     return (
@@ -127,7 +127,7 @@ const Home = () => {
                             </h1>
 
                             <p className="mt-3.5 max-w-md text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base">
-                                LearnHub is an interactive e-learning platform where you study structured programming lessons, run real code in the browser, and earn verifiable certificates.
+                                Study step-by-step lessons, run real code in your browser, and earn certificates.
                             </p>
 
                             <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
@@ -163,7 +163,7 @@ const Home = () => {
                                             Interactive Code Lab
                                         </h2>
                                         <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
-                                            Practice HTML, CSS and JavaScript directly in your browser.
+                                            Write code, run it, and see your results.
                                         </p>
                                     </div>
                                 </div>
@@ -233,7 +233,7 @@ const Home = () => {
                         Explore Courses
                     </h2>
                     <p className="mx-auto mt-1.5 max-w-xl text-xs text-slate-500 sm:mt-2 sm:text-sm">
-                        Search by topic or select a category to discover published LearnHub courses.
+                        Explore courses and start learning.
                     </p>
                 </div>
 
@@ -350,7 +350,7 @@ const Home = () => {
                                     Popular Categories
                                 </h3>
                                 <p className="mt-1 text-xs text-slate-500">
-                                    Explore tracks across programming, databases, AI, security, and mobile apps.
+                                    Choose a topic you want to learn.
                                 </p>
                             </div>
                             <Link
@@ -438,7 +438,7 @@ const Home = () => {
                         How It Works
                     </p>
                     <h2 className="mt-1 font-display text-2xl font-extrabold text-[#07172D] sm:text-3xl">
-                        Start Learning in Five Simple Steps
+                        Five Simple Steps
                     </h2>
                 </div>
 
@@ -472,7 +472,7 @@ const Home = () => {
                                 Ready to Start Learning?
                             </h2>
                             <p className="mt-1 max-w-lg text-sm text-slate-300">
-                                Browse our course catalog or create your student account to start coding right away.
+                                Join a course or create your account to start coding today.
                             </p>
                         </div>
                     </div>
